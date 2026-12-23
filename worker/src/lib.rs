@@ -11,6 +11,7 @@ const ASSETS_BINDING: &str = "ASSETS";
 const VISITS_KEY: &str = "stats:visits";
 const GUESTBOOK_KEY: &str = "guestbook:entries";
 const RATE_LIMIT_WINDOW_SECS: u64 = 10;
+const RATE_LIMIT_TTL_SECS: u64 = 60; // Cloudflare KV requires expiration_ttl >= 60
 const MAX_NAME_LEN: usize = 32;
 const MAX_MESSAGE_LEN: usize = 240;
 const MAX_ENTRIES: usize = 50;
@@ -105,16 +106,7 @@ fn now_secs() -> u64 {
     (js_sys::Date::now() / 1000.0) as u64
 }
 
-#[event(fetch)]
-async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
-    console_error_panic_hook::set_once();
-
-    let path = req.url()?.path().to_string();
-    if !path.starts_with("/api/") {
-        let assets = env.assets(ASSETS_BINDING)?;
-        return assets.fetch_request(req).await;
-    }
-
+fn api_router<'a>() -> Router<'a, ()> {
     Router::new()
         .get_async("/api/health", |_, ctx| async move {
             let kv_bound = ctx.kv(KV_BINDING).is_ok();
@@ -168,7 +160,7 @@ async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
                 }
             }
             kv.put(&rl_key, now)?
-                .expiration_ttl(RATE_LIMIT_WINDOW_SECS * 2)
+                .expiration_ttl(RATE_LIMIT_TTL_SECS)
                 .execute()
                 .await?;
 
@@ -188,12 +180,22 @@ async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
 
             json_response(&entry, 201)
         })
-        .or_else_any_method_async(
-            "/api/*",
-            |_, _| async move { error_response("not found", 404) },
-        )
-        .run(req, env)
-        .await
+        .or_else_any_method_async("/api/*path", |_, _| async move {
+            error_response("not found", 404)
+        })
+}
+
+#[event(fetch)]
+async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
+    console_error_panic_hook::set_once();
+
+    let path = req.url()?.path().to_string();
+    if !path.starts_with("/api/") {
+        let assets = env.assets(ASSETS_BINDING)?;
+        return assets.fetch_request(req).await;
+    }
+
+    api_router().run(req, env).await
 }
 
 #[cfg(test)]
@@ -236,6 +238,11 @@ mod tests {
         assert_eq!(entries.len(), MAX_ENTRIES);
         assert_eq!(entries[0].message, "30");
         assert_eq!(entries.last().unwrap().message, "79");
+    }
+
+    #[test]
+    fn router_patterns_are_valid() {
+        let _ = api_router();
     }
 
     #[test]

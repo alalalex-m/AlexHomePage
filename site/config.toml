@@ -1,5 +1,5 @@
 # Zola site configuration — the single source of truth for site metadata.
-base_url = "https://alex-homepage.pages.dev"
+base_url = "https://alex-homepage.alexandermcandrewog.workers.dev"
 title = "Alex"
 description = "Alex's personal homepage — systems, Rust, edge computing, and things built from scratch."
 default_language = "en"

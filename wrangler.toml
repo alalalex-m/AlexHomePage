@@ -13,8 +13,8 @@ not_found_handling = "404-page"
 
 [[kv_namespaces]]
 binding = "KV"
-id = "00000000000000000000000000000000"
-preview_id = "00000000000000000000000000000000"
+id = "e394fbb7a73e45ac97456272f9cfe7d8"
+preview_id = "4e157f8e871044e8abd14e240267185b"
 
 [vars]
 SITE_NAME = "AlexHomePage"
