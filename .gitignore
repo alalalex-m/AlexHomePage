@@ -1,0 +1,17 @@
+# Build outputs
+/site/public/
+/worker/target/
+/dist/
+/.wrangler/
+*.wasm
+
+# Local env & secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
