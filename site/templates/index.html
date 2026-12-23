@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set experience = get_section(path="experience/_index.md") %}
+{% set projects = get_section(path="projects/_index.md") %}
+{% set writing = get_section(path="writing/_index.md") %}
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <h1 class="hey">Hey, I'm <span class="name" id="name" data-name="{{ config.extra.greeting_name }}">{{ config.extra.greeting_name }}</span>,</h1>
+        <div class="tagline" id="tagline"></div>
+        <div class="tagline tagline-print" aria-hidden="true"></div>
+        <div class="socials">
+          <a href="{{ config.extra.github }}" target="_blank" rel="noopener" aria-label="GitHub"><img class="icon" src="/img/icons/github.svg" alt="" /></a>
+          <a href="{{ config.extra.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><img class="icon" src="/img/icons/linkedin.svg" alt="" /></a>
+          <a href="mailto:{{ config.extra.email }}" aria-label="Email"><img class="icon" src="/img/icons/mail.svg" alt="" /></a>
+        </div>
+        <div class="print-contact" aria-hidden="true"></div>
+        <div class="age">I'm <span class="num" id="ageNum">25.000000000</span> years old<span class="refresh">&#8635;</span></div>
+      </div>
+      <div class="portrait-wrap">
+        <canvas class="portrait" id="portrait" width="500" height="600" aria-label="{{ config.extra.portrait_alt }}"></canvas>
+      </div>
+    </div>
+    <a class="scrolldown" href="#experience" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="block" id="experience">
+    <h2 class="sec reveal">Experience</h2>
+    <div class="timeline">
+      {% for xp in experience.pages %}
+      {% set fm = xp.extra %}
+      <article class="xp reveal">
+        <div class="xp-top">
+          <div class="logo"><img src="{{ get_url(path=fm.logo) }}" alt="{{ fm.logo_alt | default(value='') }}"/></div>
+          <div class="xp-head">
+            <div class="title">{{ xp.title }}</div>
+            <div class="company"><a href="{{ fm.company_url }}" target="_blank" rel="noopener">{{ fm.company }}</a>{% if fm.badge %}<img class="yctag" src="{{ get_url(path=fm.badge) }}" alt="{{ fm.badge_alt | default(value='') }}" title="{{ fm.badge_alt | default(value='') }}" />{% endif %}</div>
+            <div class="dates">{{ fm.dates }}</div>
+            <div class="loc">{{ fm.location }}</div>
+          </div>
+        </div>
+        <div class="xp-desc">{{ xp.content | safe }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="block" id="projects">
+    <h2 class="sec reveal">Projects</h2>
+    <div class="proj-list">
+      {% for item in projects.pages %}
+      {% set fm = item.extra %}
+      <article class="proj reveal">
+        <div class="thumb" style="background:linear-gradient(135deg,{{ fm.gradient }});">
+          <img class="emoji" src="{{ get_url(path=fm.emoji) }}" alt="" {% if fm.emoji_width %}width="{{ fm.emoji_width }}" height="{{ fm.emoji_width }}"{% endif %}/>
+        </div>
+        <div>
+          <div class="ptitle">{{ item.title }}</div>
+          <div class="pdates">{{ fm.dates }}</div>
+          <p>{{ item.summary | default(value='') }}</p>
+          <div class="plinks">
+            {% if fm.github %}<a href="{{ fm.github }}" target="_blank" rel="noopener"><img class="icon" src="/img/icons/github.svg" alt="" />GitHub</a>{% endif %}
+            {% if fm.demo %}<a href="{{ fm.demo }}" target="_blank" rel="noopener">Live demo</a>{% endif %}
+            {% if fm.article %}<a href="{{ get_url(path=fm.article) }}">Write-up</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="block" id="writing">
+    <h2 class="sec reveal">Writing</h2>
+    <div class="writing-list">
+      {% for post in writing.pages %}
+      <article class="post reveal">
+        <a href="{{ post.permalink }}">
+          <span class="post-title">{{ post.title }}</span>
+          <span class="post-meta">{{ post.date | date(format="%Y-%m-%d") }}</span>
+        </a>
+        <p>{{ post.summary | default(value='') }}</p>
+      </article>
+      {% endfor %}
+      <div class="writing-more"><a href="{{ writing.permalink }}">All writing &rarr;</a></div>
+    </div>
+  </section>
+
+  <!-- EDGE STATE (Cloudflare Worker + KV) -->
+  <section class="block" id="guestbook">
+    <h2 class="sec reveal">Guestbook</h2>
+    <div class="edge-panel reveal">
+      <div class="edge-stat">
+        <span class="edge-label">Visits</span>
+        <span class="edge-value" id="visitCount">&mdash;</span>
+      </div>
+      <form class="guest-form" id="guestForm" novalidate>
+        <label for="guestName">Name</label>
+        <input id="guestName" name="name" maxlength="32" placeholder="Your name" required />
+        <label for="guestMessage">Message</label>
+        <input id="guestMessage" name="message" maxlength="240" placeholder="Say hello" required />
+        <button type="submit">Sign</button>
+        <span class="edge-status" id="guestStatus" role="status"></span>
+      </form>
+    </div>
+    <ul class="guest-list" id="guestList"></ul>
+  </section>
+
+  <!-- EXPORT -->
+  <div class="export-sec">
+    <button class="export-btn" id="exportPdf" type="button"><img class="icon" src="/img/icons/download.svg" alt="" />Export as PDF</button>
+    <div class="export-note">Opens your browser's print dialog, then choose &ldquo;Save as PDF&rdquo;.</div>
+  </div>
+
+</main>
+{% endblock content %}

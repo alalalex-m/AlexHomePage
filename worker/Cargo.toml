@@ -1,0 +1,20 @@
+[package]
+name = "alex-homepage-worker"
+version = "0.1.0"
+edition = "2021"
+description = "Cloudflare Worker edge API (workers-rs) for AlexHomePage"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+console_error_panic_hook = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+worker = "=0.8.6"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

@@ -1,0 +1,23 @@
+# Cloudflare Workers deployment for AlexHomePage.
+# One unit serves both the Zola static output and the Rust /api/* worker.
+# Run `scripts/setup-cloudflare.sh` to create the KV namespaces and fill in the IDs.
+name = "alex-homepage"
+main = "worker/build/worker/shim.mjs"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./site/public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "00000000000000000000000000000000"
+preview_id = "00000000000000000000000000000000"
+
+[vars]
+SITE_NAME = "AlexHomePage"
+
+[observability]
+enabled = true

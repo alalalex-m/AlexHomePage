@@ -1,0 +1,14 @@
+{
+  "name": "alex-homepage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Wrangler tooling for the AlexHomePage monorepo",
+  "scripts": {
+    "dev": "wrangler dev --config wrangler.toml",
+    "deploy": "wrangler deploy --config wrangler.toml",
+    "kv:create": "bash scripts/setup-cloudflare.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

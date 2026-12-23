@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<main class="wrap prose-page">
+  <header class="page-head">
+    <a class="back-link" href="/">&larr; Home</a>
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}<p class="page-desc">{{ section.description }}</p>{% endif %}
+  </header>
+  <div class="writing-list">
+    {% for post in section.pages %}
+    <article class="post">
+      <a href="{{ post.permalink }}">
+        <span class="post-title">{{ post.title }}</span>
+        {% if post.date %}<span class="post-meta">{{ post.date | date(format="%Y-%m-%d") }}</span>{% endif %}
+      </a>
+      {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% if config.generate_feeds %}
+  <p class="rss-link"><a href="/rss.xml">RSS feed</a></p>
+  {% endif %}
+</main>
+{% endblock content %}

@@ -1,0 +1,55 @@
+# Zola site configuration — the single source of truth for site metadata.
+base_url = "https://alex-homepage.pages.dev"
+title = "Alex"
+description = "Alex's personal homepage — systems, Rust, edge computing, and things built from scratch."
+default_language = "en"
+generate_feeds = true
+feed_filenames = ["rss.xml"]
+build_search_index = false
+
+[extra]
+full_name = "Alex"
+greeting_name = "Alex"
+footer_note = "Built with Zola, Rust & Cloudflare Workers"
+birthday = "2001-01-01"
+email = "hello@alexhomepage.dev"
+github = "https://github.com/alalalex-m"
+linkedin = "https://www.linkedin.com/in/alalalex-m"
+portrait_alt = "Halftone portrait of Alex"
+api_base = "/api"
+
+# Rotating hero taglines. Each entry renders word-by-word with a linkable keyword.
+[[extra.tagline]]
+before = "I build"
+kw = "Rust systems"
+href = "https://www.rust-lang.org"
+after = "and edge services that stay fast under pressure."
+hold_ms = 4200
+
+[[extra.tagline]]
+before = "I write"
+kw = "Zola"
+href = "https://www.getzola.org"
+after = "content, Markdown first, templates second."
+hold_ms = 3600
+
+[[extra.tagline]]
+before = "I ship"
+kw = "Cloudflare Workers"
+href = "https://workers.cloudflare.com"
+after = "with KV-backed state and zero server babysitting."
+hold_ms = 4200
+
+[[extra.tagline]]
+before = "I care about"
+kw = "CI/CD"
+href = "https://github.com/features/actions"
+after = "that turns a git push into a verified deployment."
+hold_ms = 3800
+
+[[extra.tagline]]
+before = "I'm currently exploring"
+kw = "WebAssembly"
+href = "https://webassembly.org"
+after = "at the edge and on the client."
+hold_ms = 3800
