@@ -1,7 +1,8 @@
 # Zola site configuration — the single source of truth for site metadata.
+# Native multilingual: default zh-CN at "/", English at "/en/".
 base_url = "https://alex-homepage.alexandermcandrewog.workers.dev"
-title = "石浩廷 · Haoting Shi"
-description = "石浩廷的个人主页 — Agent Engineer，AI Harness & Infra Engineer，Multi-Agent 与 AIOps。"
+title = "石浩廷 · Alexander McAndrew"
+description = "石浩廷（Alexander McAndrew）的个人主页 — Agent Engineer，AI Harness & Infra Engineer，Multi-Agent 与 AIOps。"
 default_language = "zh-CN"
 generate_feeds = true
 feed_filenames = ["rss.xml"]
@@ -9,50 +10,97 @@ build_search_index = false
 
 [extra]
 full_name = "石浩廷"
-greeting_name = "石浩廷"
-headline = "Agent Engineer | AI Harness & Infra Engineer | Multi-Agent & AIOps"
+english_name = "Alexander McAndrew"
 location = "苏州 / 杭州"
 footer_note = "Built with Zola, Rust & Cloudflare Workers"
-since = "2020-03-01"
+birthday = "2002-05-18"
 email = "alexandermcandrewog@gmail.com"
 phone = "+86 13572955883"
 github = "https://github.com/alalalex-m"
 linkedin = "https://www.linkedin.com/in/haoting-shi-54103a268/"
-portrait_alt = "石浩廷的半色调点阵肖像"
 api_base = "/api"
 
-# Rotating hero taglines. Each entry renders word-by-word with a linkable keyword.
-[[extra.tagline]]
-before = "I build"
-kw = "Multi-Agent systems"
-href = "https://github.com/alalalex-m"
-after = "for production AIOps and SRE workflows."
-hold_ms = 4200
+# Default-language (zh-CN) UI strings, read through trans(key="...").
+[translations]
+favicon_char = "石"
+greeting_name = "石浩廷"
+hey = "Hey, I'm"
+portrait_alt = "石浩廷的半色调点阵肖像"
+age_label = "年龄"
+age_unit = "岁"
+lang_switch = "EN"
+lang_switch_aria = "Switch to English"
+nav_experience = "经历"
+nav_projects = "项目"
+nav_skills = "技能"
+nav_education = "教育与荣誉"
+nav_writing = "随笔"
+sec_experience = "工作经历"
+sec_projects = "项目经历"
+sec_skills = "专业技能"
+sec_education = "教育与荣誉"
+sec_honors = "荣誉、认证与知识产权"
+sec_writing = "工程随笔"
+sec_guestbook = "留言板"
+lang_line_title = "语言能力"
+lang_line_en = "英文（工作语言） — TOEFL iBT 116/120 (Speaking 30/30, 2023) | CET-6"
+lang_line_zh = "中文 — 母语"
+visits = "Visits"
+guest_name = "Name"
+guest_name_ph = "Your name"
+guest_message = "Message"
+guest_message_ph = "Say hello"
+guest_sign = "Sign"
+back_home = "← 首页"
+rss_link = "RSS 订阅"
+writing_more = "全部文章 →"
+export_pdf = "Export as PDF"
+export_note = "Opens your browser's print dialog, then choose “Save as PDF”."
+private_project = "内部项目 · 未公开源码"
+live_demo = "Live demo"
+writeup = "Write-up"
 
-[[extra.tagline]]
-before = "I engineer"
-kw = "LLM Harness"
-href = "https://modelcontextprotocol.io"
-after = "with MCP tool calling, context engineering and guardrails."
-hold_ms = 4200
+[languages.en]
+title = "Alexander McAndrew · Haoting Shi"
+description = "Alexander McAndrew (Haoting Shi) — Agent Engineer, AI Harness & Infra Engineer, Multi-Agent & AIOps."
+generate_feeds = true
+feed_filenames = ["rss.xml"]
 
-[[extra.tagline]]
-before = "I ship"
-kw = "Cloud-Native platforms"
-href = "https://www.cncf.io"
-after = "with 100% SLA and cross-AZ resilience."
-hold_ms = 3800
-
-[[extra.tagline]]
-before = "I work at"
-kw = "Huawei"
-href = "https://www.huawei.com"
-after = "building Agent frameworks and R&D IT operations."
-hold_ms = 3800
-
-[[extra.tagline]]
-before = "I also build"
-kw = "iOS & WeChat apps"
-href = "https://github.com/alalalex-m"
-after = "from scratch — 20+ software projects shipped."
-hold_ms = 3800
+[languages.en.translations]
+favicon_char = "A"
+greeting_name = "Alexander"
+hey = "Hey, I'm"
+portrait_alt = "Halftone dot-matrix portrait of Alexander McAndrew"
+age_label = "Age"
+age_unit = "years"
+lang_switch = "中文"
+lang_switch_aria = "切换到中文"
+nav_experience = "Experience"
+nav_projects = "Projects"
+nav_skills = "Skills"
+nav_education = "Education & Honors"
+nav_writing = "Writing"
+sec_experience = "Work Experience"
+sec_projects = "Project Experience"
+sec_skills = "Technical Skills"
+sec_education = "Education & Honors"
+sec_honors = "Honors, Certifications & Intellectual Property"
+sec_writing = "Engineering Notes"
+sec_guestbook = "Guestbook"
+lang_line_title = "Languages"
+lang_line_en = "English (Working Proficiency) — TOEFL iBT: 116/120 (Speaking: 30/30, 2023) | CET-6"
+lang_line_zh = "Chinese — Native"
+visits = "Visits"
+guest_name = "Name"
+guest_name_ph = "Your name"
+guest_message = "Message"
+guest_message_ph = "Say hello"
+guest_sign = "Sign"
+back_home = "← Home"
+rss_link = "RSS feed"
+writing_more = "All posts →"
+export_pdf = "Export as PDF"
+export_note = "Opens your browser's print dialog, then choose “Save as PDF”."
+private_project = "Internal project · source not public"
+live_demo = "Live demo"
+writeup = "Write-up"

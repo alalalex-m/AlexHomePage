@@ -1,32 +1,32 @@
 +++
-title = "Why Zola + workers-rs + KV"
+title = "为什么选择 Zola + workers-rs + KV"
 date = 2026-12-23
-summary = "Architecture decision record for a personal site that stays static where it can and reaches for Rust at the edge only where state is needed."
+summary = "一份个人主页的架构决策记录：能静态就静态，只在需要状态时把 Rust 放到边缘。"
 +++
 
-A personal homepage is mostly content. Turning it into a full application adds operational cost without improving the reader's experience. The architecture here draws a hard line between **pages** and **state**.
+个人主页的主体是内容。把它做成完整应用会增加运维成本，却不会改善阅读体验。这里的架构在**页面**与**状态**之间划了一条清晰的界线。
 
-## Layers
+## 分层
 
-| Layer | Technology | Responsibility |
+| 层 | 技术 | 职责 |
 | --- | --- | --- |
-| Pages | Zola (Tera + Markdown) | Render HTML, RSS, and print-ready resume view |
-| Edge API | Rust + workers-rs (`wasm32-unknown-unknown`) | `/api/health`, `/api/visits`, `/api/guestbook` |
-| State | Cloudflare KV | Visit counter, guestbook entries, rate-limit markers |
-| Delivery | GitHub Actions + Wrangler | Quality gates, build, preview and production deploy |
+| 页面 | Zola（Tera + Markdown） | 渲染 HTML、RSS 与可打印的简历视图 |
+| 边缘 API | Rust + workers-rs（`wasm32-unknown-unknown`） | `/api/health`、`/api/visits`、`/api/guestbook` |
+| 状态 | Cloudflare KV | 访问计数、留言条目、限流标记 |
+| 交付 | GitHub Actions + Wrangler | 质量门禁、构建、预览与生产部署 |
 
-## Why not a Rust static site generator?
+## 为什么不用 Rust 静态站点生成器？
 
-A Rust generator can build the HTML, but authoring copy in Rust data structures fights Markdown. Zola gives content-first authoring, built-in sections, RSS, and template inheritance in a single binary with no JavaScript runtime or plugin ecosystem to maintain.
+Rust 生成器当然能产出 HTML，但用 Rust 数据结构写文案是在和 Markdown 较劲。Zola 在单个二进制里提供了内容优先的写作方式、内置 section、RSS 与模板继承，无需维护 JavaScript 运行时或插件生态。
 
-## Why Rust at the edge?
+## 为什么边缘用 Rust？
 
-The dynamic surface is small but security-sensitive: input validation, rate limiting, and bounded KV writes. `workers-rs` compiles to a compact WASM module with typed bindings and shares the same language as the local tooling. The cold start is negligible compared to network latency.
+动态部分很小，却对安全性敏感：输入校验、限流、受约束的 KV 写入。`workers-rs` 编译成紧凑的 WASM 模块，带类型化绑定，并与本地工具链共用同一种语言；相比网络延迟，冷启动可以忽略不计。
 
-## Why KV?
+## 为什么用 KV？
 
-KV is eventually consistent, which is fine for a visit counter and a guestbook. When strong consistency is required, the migration path is a Durable Object without touching the client contract.
+KV 是最终一致的，对访问计数和留言板来说完全够用。将来需要强一致时，可以迁移到 Durable Object，而不必改动客户端契约。
 
-## Failure mode
+## 失败模式
 
-Static assets are served directly by Cloudflare's asset binding. If the Worker is disabled or the API returns an error, `static/js/api.js` degrades to a quiet "edge api offline" label; the hero, experience, projects, writing, and PDF export all keep working.
+静态资源由 Cloudflare 的 Assets 绑定直接提供。若 Worker 被停用或 API 报错，`static/js/api.js` 会安静地降级为 "edge api offline" 标签；首屏、经历、项目、随笔与 PDF 导出全部照常工作。

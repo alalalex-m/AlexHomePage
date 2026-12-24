@@ -13,7 +13,7 @@
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-left">
-        <h1 class="hey">Hey, I'm <span class="name" id="name" data-name="{{ config.extra.greeting_name }}">{{ config.extra.greeting_name }}</span>,</h1>
+        <h1 class="hey">{{ trans(key="hey") }} <span class="name" id="name" data-name="{{ trans(key='greeting_name') }}">{{ trans(key="greeting_name") }}</span>,</h1>
         <div class="tagline" id="tagline"></div>
         <div class="tagline tagline-print" aria-hidden="true"></div>
         <div class="socials">
@@ -26,10 +26,10 @@
           <span>{{ config.extra.phone }}</span>
           <span>{{ config.extra.location }}</span>
         </div>
-        <div class="age">写软件第 <span class="num" id="ageNum">6.000000000</span> 年<span class="refresh">&#8635;</span></div>
+        <div class="age">{{ trans(key="age_label") }} <span class="num" id="ageNum">24.000000000</span> {{ trans(key="age_unit") }}<span class="refresh">&#8635;</span></div>
       </div>
       <div class="portrait-wrap">
-        <canvas class="portrait" id="portrait" width="500" height="600" aria-label="{{ config.extra.portrait_alt }}"></canvas>
+        <canvas class="portrait" id="portrait" width="500" height="600" aria-label="{{ trans(key='portrait_alt') }}"></canvas>
       </div>
     </div>
     <a class="scrolldown" href="#experience" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
@@ -37,7 +37,7 @@
 
   <!-- EXPERIENCE -->
   <section class="block" id="experience">
-    <h2 class="sec reveal">工作经历</h2>
+    <h2 class="sec reveal">{{ trans(key="sec_experience") }}</h2>
     <div class="timeline">
       {% for xp in experience.pages %}
       {% set fm = xp.extra %}
@@ -59,7 +59,7 @@
 
   <!-- PROJECTS -->
   <section class="block" id="projects">
-    <h2 class="sec reveal">项目经历</h2>
+    <h2 class="sec reveal">{{ trans(key="sec_projects") }}</h2>
     <div class="proj-list">
       {% for item in projects.pages %}
       {% set fm = item.extra %}
@@ -74,9 +74,9 @@
           <div class="xp-desc">{{ item.content | safe }}</div>
           <div class="plinks">
             {% if fm.github %}<a href="{{ fm.github }}" target="_blank" rel="noopener"><img class="icon" src="/img/icons/github.svg" alt="" />GitHub</a>{% endif %}
-            {% if fm.demo %}<a href="{{ fm.demo }}" target="_blank" rel="noopener">Live demo</a>{% endif %}
-            {% if fm.article %}<a href="{{ get_url(path=fm.article) }}">Write-up</a>{% endif %}
-            {% if fm.private %}<span class="private">内部项目 · 未公开源码</span>{% endif %}
+            {% if fm.demo %}<a href="{{ fm.demo }}" target="_blank" rel="noopener">{{ trans(key="live_demo") }}</a>{% endif %}
+            {% if fm.article %}<a href="{{ get_url(path=fm.article) }}">{{ trans(key="writeup") }}</a>{% endif %}
+            {% if fm.private %}<span class="private">{{ trans(key="private_project") }}</span>{% endif %}
           </div>
         </div>
       </article>
@@ -86,7 +86,7 @@
 
   <!-- SKILLS -->
   <section class="block" id="skills">
-    <h2 class="sec reveal">专业技能</h2>
+    <h2 class="sec reveal">{{ trans(key="sec_skills") }}</h2>
     <div class="skill-grid">
       {% for s in skills.pages %}
       <article class="skill-card reveal">
@@ -98,21 +98,21 @@
       {% endfor %}
     </div>
     <div class="lang-line reveal">
-      <strong>语言能力</strong>
-      <span>英文（工作语言） — TOEFL iBT 116/120 (Speaking 30/30, 2023) | CET-6</span>
-      <span>中文 — 母语</span>
+      <strong>{{ trans(key="lang_line_title") }}</strong>
+      <span>{{ trans(key="lang_line_en") }}</span>
+      <span>{{ trans(key="lang_line_zh") }}</span>
     </div>
   </section>
 
   <!-- EDUCATION & AWARDS -->
   <section class="block" id="education">
-    <h2 class="sec reveal">教育与荣誉</h2>
+    <h2 class="sec reveal">{{ trans(key="sec_education") }}</h2>
     <div class="edu-list">
       {% for e in education.pages %}
       {% set fm = e.extra %}
       <article class="edu-card reveal">
         <div class="edu-head">
-          <div class="title">{{ e.title }} — {{ fm.degree }}, {{ fm.area }}</div>
+          <div class="title">{{ e.title }} — {{ fm.degree }}{% if fm.area %}, {{ fm.area }}{% endif %}</div>
           <div class="dates">{{ fm.dates }}</div>
           <div class="loc">{{ fm.location }}</div>
         </div>
@@ -120,7 +120,7 @@
       </article>
       {% endfor %}
     </div>
-    <h3 class="sub-sec reveal">荣誉、认证与知识产权</h3>
+    <h3 class="sub-sec reveal">{{ trans(key="sec_honors") }}</h3>
     <div class="award-list">
       {% for a in awards.pages %}
       <article class="award reveal">
@@ -133,7 +133,7 @@
 
   <!-- WRITING -->
   <section class="block" id="writing">
-    <h2 class="sec reveal">工程随笔</h2>
+    <h2 class="sec reveal">{{ trans(key="sec_writing") }}</h2>
     <div class="writing-list">
       {% for post in writing.pages %}
       <article class="post reveal">
@@ -144,24 +144,24 @@
         <p>{{ post.summary | default(value='') }}</p>
       </article>
       {% endfor %}
-      <div class="writing-more"><a href="{{ writing.permalink }}">全部文章 &rarr;</a></div>
+      <div class="writing-more"><a href="{{ writing.permalink }}">{{ trans(key="writing_more") }}</a></div>
     </div>
   </section>
 
   <!-- EDGE STATE (Cloudflare Worker + KV) -->
   <section class="block" id="guestbook">
-    <h2 class="sec reveal">留言板</h2>
+    <h2 class="sec reveal">{{ trans(key="sec_guestbook") }}</h2>
     <div class="edge-panel reveal">
       <div class="edge-stat">
-        <span class="edge-label">Visits</span>
+        <span class="edge-label">{{ trans(key="visits") }}</span>
         <span class="edge-value" id="visitCount">&mdash;</span>
       </div>
       <form class="guest-form" id="guestForm" novalidate>
-        <label for="guestName">Name</label>
-        <input id="guestName" name="name" maxlength="32" placeholder="Your name" required />
-        <label for="guestMessage">Message</label>
-        <input id="guestMessage" name="message" maxlength="240" placeholder="Say hello" required />
-        <button type="submit">Sign</button>
+        <label for="guestName">{{ trans(key="guest_name") }}</label>
+        <input id="guestName" name="name" maxlength="32" placeholder="{{ trans(key='guest_name_ph') }}" required />
+        <label for="guestMessage">{{ trans(key="guest_message") }}</label>
+        <input id="guestMessage" name="message" maxlength="240" placeholder="{{ trans(key='guest_message_ph') }}" required />
+        <button type="submit">{{ trans(key="guest_sign") }}</button>
         <span class="edge-status" id="guestStatus" role="status"></span>
       </form>
     </div>
@@ -170,8 +170,8 @@
 
   <!-- EXPORT -->
   <div class="export-sec">
-    <button class="export-btn" id="exportPdf" type="button"><img class="icon" src="/img/icons/download.svg" alt="" />Export as PDF</button>
-    <div class="export-note">Opens your browser's print dialog, then choose &ldquo;Save as PDF&rdquo;.</div>
+    <button class="export-btn" id="exportPdf" type="button"><img class="icon" src="/img/icons/download.svg" alt="" />{{ trans(key="export_pdf") }}</button>
+    <div class="export-note">{{ trans(key="export_note") }}</div>
   </div>
 
 </main>

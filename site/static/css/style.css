@@ -23,6 +23,9 @@
   nav.top .links a{font-size:17px;color:var(--ink);position:relative}
   nav.top .links a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:2px;background:var(--ink);transition:right .25s ease}
   nav.top .links a:hover::after{right:0}
+  nav.top .links .lang-switch{font-family:var(--mono);font-size:13px;font-weight:600;border:1.5px solid var(--ink);border-radius:100px;padding:2px 11px;line-height:1.5;transition:background-color .2s ease,color .2s ease}
+  nav.top .links .lang-switch::after{display:none}
+  nav.top .links .lang-switch:hover{background:var(--ink);color:#fff}
   section[id]{scroll-margin-top:80px}
 
   /* HERO */
@@ -119,6 +122,11 @@
   @media screen and (max-width:900px){
     .hero-grid{grid-template-columns:minmax(0,1fr);gap:8px}.portrait-wrap{order:-1}canvas.portrait{max-width:300px}.hero{padding-bottom:70px}.scrolldown{bottom:10px}
     .proj{grid-template-columns:minmax(0,1fr);gap:14px}.thumb{max-width:360px}.thumb .emoji{width:88px;height:88px}
+  }
+  @media screen and (max-width:640px){
+    nav.top .name{font-size:19px;margin-left:0;margin-right:10px}
+    nav.top .links{gap:10px}nav.top .links a{font-size:12.5px}
+    nav.top .links .lang-switch{font-size:11px;padding:1px 7px}
   }
 
   /* EXPORT */

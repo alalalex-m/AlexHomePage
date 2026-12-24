@@ -5,13 +5,20 @@
     var el=document.getElementById('tagline'), idx=0;
     /* static copy of the first tagline for the PDF export; stays in sync with the array above */
     (function(){
-      var tp=document.querySelector('.tagline-print'); if(!tp)return;
-      var t=taglines[0];
-      tp.appendChild(document.createTextNode(t.before+' '));
+      var tp=document.querySelector('.tagline-print'); if(!tp||!taglines.length)return;
+      var t=taglines[0], sep=/[㐀-鿿]/.test(t.before+t.after)?'':' ';
+      tp.appendChild(document.createTextNode(t.before+sep));
       var k=document.createElement('span'); k.className='kwtext'; k.textContent=t.kw; tp.appendChild(k);
       tp.appendChild(document.createTextNode(t.after));
     })();
-    function toks(t){var a=[];t.before.split(' ').filter(Boolean).forEach(function(w){a.push({w:w});});a.push({w:t.kw,kw:true,href:t.href});t.after.split(' ').filter(Boolean).forEach(function(w){a.push({w:w});});return a;}
+    function splitText(s){
+      if(/[㐀-鿿]/.test(s)){
+        var a=[]; for(var i=0;i<s.length;i++){var ch=s[i]; if(ch!==' '&&ch!=='　')a.push({w:ch,d:45});}
+        return a;
+      }
+      return s.split(' ').filter(Boolean).map(function(w){return {w:w,d:70};});
+    }
+    function toks(t){var a=splitText(t.before);a.push({w:t.kw,kw:true,href:t.href,d:70});return a.concat(splitText(t.after));}
     function render(i){
       el.innerHTML=''; var t=taglines[i], delay=0;
       toks(t).forEach(function(tk){
@@ -22,7 +29,7 @@
         }else{node=document.createElement('span');node.className="word"+(punct?" punct":"");node.textContent=tk.w;}
         el.appendChild(node);
         el.appendChild(document.createElement('wbr'));
-        (function(n,d){setTimeout(function(){n.classList.add('in');},d);})(node,delay); delay+=70;
+        (function(n,d){setTimeout(function(){n.classList.add('in');},d);})(node,delay); delay+=tk.d||70;
       });
       var cur=document.createElement('span');cur.className='cursor';setTimeout(function(){el.appendChild(cur);},delay);
       setTimeout(function(){
@@ -30,7 +37,7 @@
         setTimeout(function(){el.style.opacity='1';el.style.transition='';idx=(idx+1)%taglines.length;render(idx);},480);
       },delay+(t.hold_ms||t.hold||3500));
     }
-    render(0);
+    if(taglines.length)render(0);
   })();
 
   /* name: shake on hover (css), explode on click */

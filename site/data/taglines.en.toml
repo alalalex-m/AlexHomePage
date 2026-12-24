@@ -1,0 +1,36 @@
+# Rotating hero taglines (en). Each entry renders word-by-word with a linkable keyword.
+
+[[tagline]]
+before = "I build"
+kw = "Multi-Agent systems"
+href = "https://github.com/alalalex-m"
+after = "for production AIOps and SRE workflows."
+hold_ms = 4200
+
+[[tagline]]
+before = "I engineer"
+kw = "LLM Harness"
+href = "https://modelcontextprotocol.io"
+after = "with MCP tool calling, context engineering and guardrails."
+hold_ms = 4200
+
+[[tagline]]
+before = "I ship"
+kw = "Cloud-Native platforms"
+href = "https://www.cncf.io"
+after = "with 100% SLA and cross-AZ resilience."
+hold_ms = 3800
+
+[[tagline]]
+before = "I work at"
+kw = "Huawei"
+href = "https://www.huawei.com"
+after = "building Agent frameworks and R&D IT operations."
+hold_ms = 3800
+
+[[tagline]]
+before = "I also build"
+kw = "iOS & WeChat apps"
+href = "https://github.com/alalalex-m"
+after = "from scratch — 20+ software projects shipped."
+hold_ms = 3800

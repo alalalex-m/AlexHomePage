@@ -5,7 +5,7 @@
 {% block content %}
 <main class="wrap prose-page">
   <header class="page-head">
-    <a class="back-link" href="/">&larr; Home</a>
+    <a class="back-link" href="{% if lang == 'en' %}/en/{% else %}/{% endif %}">{{ trans(key="back_home") }}</a>
     <h1>{{ section.title }}</h1>
     {% if section.description %}<p class="page-desc">{{ section.description }}</p>{% endif %}
   </header>
@@ -21,7 +21,7 @@
     {% endfor %}
   </div>
   {% if config.generate_feeds %}
-  <p class="rss-link"><a href="/rss.xml">RSS feed</a></p>
+  <p class="rss-link"><a href="{% if lang == 'en' %}/en/rss.xml{% else %}/rss.xml{% endif %}">{{ trans(key="rss_link") }}</a></p>
   {% endif %}
 </main>
 {% endblock content %}

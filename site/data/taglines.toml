@@ -1,0 +1,36 @@
+# Rotating hero taglines (zh-CN). Each entry renders token-by-token with a linkable keyword.
+
+[[tagline]]
+before = "我构建"
+kw = "Multi-Agent 系统"
+href = "https://github.com/alalalex-m"
+after = "，落地生产级 AIOps 与 SRE 工作流。"
+hold_ms = 4200
+
+[[tagline]]
+before = "我研发"
+kw = "LLM Harness"
+href = "https://modelcontextprotocol.io"
+after = "，打通 MCP 工具调用、上下文工程与安全护栏。"
+hold_ms = 4200
+
+[[tagline]]
+before = "我交付"
+kw = "云原生平台"
+href = "https://www.cncf.io"
+after = "，实现 100% SLA 与跨 AC 容灾。"
+hold_ms = 3800
+
+[[tagline]]
+before = "我就职于"
+kw = "华为"
+href = "https://www.huawei.com"
+after = "，负责 Agent 框架与研发 IT 运维智能化。"
+hold_ms = 3800
+
+[[tagline]]
+before = "我也独立开发"
+kw = "iOS 与微信小程序"
+href = "https://github.com/alalalex-m"
+after = "，累计交付 20+ 软件项目。"
+hold_ms = 3800

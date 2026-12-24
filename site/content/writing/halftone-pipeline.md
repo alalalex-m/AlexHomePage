@@ -1,32 +1,32 @@
 +++
-title = "From JPEG to Halftone Portrait"
+title = "从 JPEG 到半色调点阵肖像"
 date = 2026-12-21
-summary = "How a portrait becomes a 17,280-byte grayscale payload that animates as a halftone canvas without shipping a single raster image."
+summary = "一张肖像如何变成 17,280 字节的灰度数据，在不传输任何位图的前提下以半色调画布呈现动画。"
 +++
 
-The hero portrait is built from a single byte stream rather than a decoded image in the browser. That choice keeps the runtime dependency-free and makes the visual deterministic across devices.
+首屏肖像不是浏览器解码的图片，而是一段字节流。这样运行时没有额外依赖，视觉表现也能跨设备保持一致。
 
-## Build-time pipeline
+## 构建期流水线
 
-`scripts/encode_portrait.py` reads `site/static/img/portrait.jpg`, crops it to a `5:6` ratio with a slight top bias so the head and shoulders sit naturally, resizes with Lanczos filtering to `120 x 144`, and applies a linear contrast stretch:
+`scripts/encode_portrait.py` 读取 `site/static/img/portrait.jpg`，按 `5:6` 比例并略微偏上裁切，让头肩位置自然，再用 Lanczos 滤波缩放到 `120 x 144`，并做线性对比度拉伸：
 
 ```python
 scale = 255.0 / (240 - 50)
 value = clamp(round((pixel - 50) * scale), 0, 255)
 ```
 
-A feathered 1.35x local contrast boost around the face box keeps eyes, nose, and mouth legible at dot-matrix resolution instead of flattening into a single grey mass. The result is 17,280 bytes encoded as 23,040 base64 characters and written to `site/data/portrait.toml`. Zola exposes it to templates as `data.portrait.halftone_b64` alongside `cols` and `rows`, which `base.html` injects into `window.__SITE__`.
+脸部区域再做一次边缘羽化的 1.35× 局部对比增强，让眼、鼻、口在点阵分辨率下依然清晰，而不是糊成一片灰。最终得到 17,280 字节，编码为 23,040 个 base64 字符写入 `site/data/portrait.toml`。Zola 将其连同 `cols`、`rows` 暴露给模板，由 `base.html` 注入 `window.__SITE__`。
 
-## Runtime rendering
+## 运行时渲染
 
-`static/js/app.js` decodes the byte stream with `atob`, then maps each brightness `b` to a circle radius `(1 - b) * rmax` on a `500 x 600` canvas. Brightness at or above ~0.84 becomes empty space, so the white background stays clean.
+`static/js/app.js` 用 `atob` 解码字节流，在 `500 x 600` 画布上把亮度 `b` 映射为圆点半径 `(1 - b) * rmax`；亮度高于约 0.84 的区域留白，因此白色背景保持干净。
 
-On top of the static grid, the same particle buffer powers three motion states:
+在同一套粒子缓冲之上，还支持三种运动状态：
 
-1. **Intro** — points begin on a 3D sphere and fly into their grid positions with eased rotation.
-2. **Pointer** — hovering over the figure raises local amplitude and gently perturbs neighboring dots.
-3. **Scroll** — on touch devices, a directional wavefront sweeps across the portrait.
+1. **入场** — 点阵从三维球体旋入各自的网格位置。
+2. **指针** — 悬停时局部振幅抬升，邻近点轻微扰动。
+3. **滚动** — 触屏设备上，方向性波前扫过肖像。
 
-## Reproducibility
+## 可复现性
 
-The original JPEG stays in the repository. Re-running the encoder after replacing `portrait.jpg` regenerates `site/data/portrait.toml` exactly, so the generated data never drifts from the source photo.
+原始 JPEG 保留在仓库中。替换 `portrait.jpg` 后重新运行编码器即可精确再生成 `site/data/portrait.toml`，生成数据永远不会与源照片脱节。
