@@ -6,8 +6,8 @@ weight = 3
 company = "Liaoning Gongying Technology Co., Ltd."
 dates = "July 2021 – September 2022"
 location = "Liaoning, China"
-logo = "img/brand/logo_gongying.svg"
-logo_alt = "Liaoning Gongying Technology"
+logo = "img/brand/icon_network.svg"
+logo_alt = "Network & IT Administrator"
 +++
 
 - Managed enterprise network operations and optimized router/switch configurations to maintain 100% intranet connectivity; resolved 20+ network incidents with an average response time under 30 minutes.
