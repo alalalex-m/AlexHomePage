@@ -7,7 +7,7 @@ AlexHomePage/
 ├── site/                    # Page layer: Zola static site (Markdown + Tera)
 │   ├── config.toml          # Site metadata, zh/en translations, birthday, social links
 │   ├── content/             # zh-CN default + .en.md English translations
-│   ├── data/                # portrait.toml (120x144), taglines.toml, taglines.en.toml
+│   ├── data/                # portrait.toml (120x144 RGBA), projects.toml, taglines.toml, taglines.en.toml
 │   ├── templates/           # base, index, section, page, 404 (Tera)
 │   ├── static/              # Native CSS, vanilla JS, portrait & brand assets
 │   └── public/              # Build output (gitignored; bound as Workers Assets)
@@ -15,7 +15,8 @@ AlexHomePage/
 │   ├── Cargo.toml
 │   └── src/lib.rs           # /api/* routes backed by KV
 ├── scripts/
-│   └── encode_portrait.py   # JPEG -> 120x144 RGBA color halftone -> Zola TOML
+│   ├── encode_portrait.py   # JPEG -> 120x144 RGBA color halftone -> Zola TOML
+│   └── encode_projects.py   # project icons -> 38x38 RGBA dot grids -> Zola TOML
 ├── .github/workflows/
 │   └── ci-deploy.yml        # Quality gates + Cloudflare deployment
 ├── wrangler.toml            # Assets + KV bindings, single Worker entry
@@ -62,9 +63,11 @@ The frontend (`site/static/js/api.js`) treats the edge API as progressive enhanc
 Prerequisites: Python 3 + Pillow, [Zola](https://www.getzola.org/) 0.23.x, Rust stable + `wasm32-unknown-unknown`, `worker-build`, Node 20+ (for Wrangler).
 
 ```bash
-# 1. Regenerate halftone data after replacing site/static/img/portrait.jpg
+# 1. Regenerate halftone data after replacing portrait or project icons
 python3 scripts/encode_portrait.py
 python3 scripts/encode_portrait.py --check
+python3 scripts/encode_projects.py
+python3 scripts/encode_projects.py --check
 
 # 2. Build & validate the static site
 cd site && zola check && zola build && cd ..
@@ -119,7 +122,7 @@ npx wrangler dev
 
 **Rationale:** Content and API schema evolve together; one PR can add a guestbook UI and its validation rule atomically. Caching Cargo dependencies and failing on `zola check`, `cargo test`, `clippy -D warnings`, and `cargo fmt --check` make the deployment reproducible and auditable.
 
-### ADR-006 — Halftone portrait as generated data
-**Decision:** `site/static/img/portrait.jpg` is the source of truth; `scripts/encode_portrait.py` derives a 120×144 RGBA byte stream into `site/data/portrait.toml` — RGB carries the lifted dot color and alpha carries the contrast-stretched luminance that drives dot radius and feathering — which Zola injects as `window.__SITE__.portrait_b64`.
+### ADR-006 — Color halftone as generated data
+**Decision:** `site/static/img/portrait.jpg` and each project's `emoji` icon are the sources of truth; `scripts/encode_portrait.py` and `scripts/encode_projects.py` derive RGBA byte streams into `site/data/portrait.toml` and `site/data/projects.toml`. Zola injects them as `window.__SITE__.portrait_b64` and `projects_halftone`, and `static/js/app.js` renders both through one shared color-batcher + 3D orb-intro engine.
 
-**Rationale:** The original canvas engine decodes a fixed-size brightness buffer. Generating it at build time keeps a human-editable JPEG in the repo, avoids hand-editing base64, and lets CI assert with `--check` that the checked-in data always matches the image.
+**Rationale:** Generating dot grids at build time keeps human-editable images in the repo, avoids hand-editing base64, reuses the hero's visual language on every project card (orb assembly on scroll-in, hover ripple), and lets CI assert with `--check` that checked-in data always matches the source images.

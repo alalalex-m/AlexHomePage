@@ -68,6 +68,70 @@
     document.querySelectorAll('.reveal').forEach(function(e){io.observe(e);});
   })();
 
+  /* shared color-halftone primitives: batched dot fills + 3D orb intro */
+  function createBatcher(NB,Q){
+    var buckets=new Map();
+    return {
+      reset:function(){buckets.forEach(function(B){B.pts.length=0;});},
+      put:function(x,y,r,a,cr,cg,cb){
+        if(r<=0.3||a<=0)return;
+        var qr=Math.min(Q-1,(cr*Q)>>8), qg=Math.min(Q-1,(cg*Q)>>8), qb=Math.min(Q-1,(cb*Q)>>8);
+        var ab=Math.max(0,Math.min(NB-1,Math.ceil(a*NB)-1)), key=((qr*Q+qg)*Q+qb)*NB+ab, B=buckets.get(key);
+        if(!B){B={pts:[],color:'rgb('+Math.round((qr+0.5)*255/Q)+','+Math.round((qg+0.5)*255/Q)+','+Math.round((qb+0.5)*255/Q)+')',alpha:(ab+1)/NB};buckets.set(key,B);}
+        B.pts.push(x,y,r);
+      },
+      flush:function(c){
+        buckets.forEach(function(B){
+          var L=B.pts; if(!L.length)return;
+          c.fillStyle=B.color; c.globalAlpha=B.alpha; c.beginPath();
+          for(var j=0;j<L.length;j+=3){c.moveTo(L[j]+L[j+2],L[j+1]);c.arc(L[j],L[j+1],L[j+2],0,6.2832);}
+          c.fill();
+        });
+        c.globalAlpha=1;
+      }
+    };
+  }
+  function orbPoints(targets,CX,CY,R,maxD,delayScale){
+    return targets.map(function(t){
+      var stray=Math.random()<0.06, pr=stray?R*(1.05+Math.random()*0.45):R*Math.pow(Math.random(),0.7);
+      var dn=Math.min(1,Math.sqrt((t.tx-CX)*(t.tx-CX)+(t.ty-CY)*(t.ty-CY))/maxD);
+      return {tx:t.tx,ty:t.ty,trad:t.trad,ta:t.ta,cr:t.cr,cg:t.cg,cb:t.cb,pr:pr,
+        th:Math.random()*6.2832, ph:Math.acos(2*Math.random()-1), wob:Math.random()*6.2832,
+        w:(0.9+Math.random()*0.9)*(1.25-0.5*Math.min(1,pr/R)),
+        sz:0.45+Math.pow(Math.random(),2.2)*2.1,
+        dl:dn*520*delayScale+Math.random()*260*delayScale};
+    });
+  }
+  function runOrbIntro(canvas,ctx,batcher,pts,o,onDone){
+    var ct=Math.cos(o.TILT), st=Math.sin(o.TILT), F=o.F, HOLD=o.HOLD||1500, FLY=o.FLY||1050;
+    var el=0, last=null, running=true;
+    function step(ts){
+      if(!running)return;
+      if(last==null)last=ts; el+=Math.min(50,ts-last); last=ts;  // clamp so a background tab doesn't skip the show
+      var t=el/1000, g=Math.min(1,el/450), ge=1-Math.pow(1-g,3), breathe=0.94+0.06*Math.sin(t*2.1), done=true;
+      batcher.reset();
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i], a=p.th+p.w*t, ph=p.ph+0.25*Math.sin(t*1.3+p.wob);
+        var sx=p.pr*Math.sin(ph)*Math.cos(a), sz=p.pr*Math.sin(ph)*Math.sin(a), sy=p.pr*Math.cos(ph);
+        var y2=sy*ct-sz*st, z2=sy*st+sz*ct, k=F/(F+z2)*ge*breathe;
+        var ox=o.CX+sx*k, oy=o.CY+y2*k, depth=Math.max(0,Math.min(1,(z2/o.R+1)/2));
+        var oa=(0.8-0.6*depth)*ge, orad=p.sz*k, f=(el-HOLD-p.dl)/FLY, x, y, rd, al;
+        if(f<=0){x=ox;y=oy;rd=orad;al=oa;done=false;}
+        else if(f<1){
+          var e=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;
+          var lx=ox+(p.tx-ox)*e, ly=oy+(p.ty-oy)*e, sw=e*(1-e)*2.4, cs=Math.cos(sw), sn=Math.sin(sw), dx=lx-o.CX, dy=ly-o.CY;
+          x=o.CX+dx*cs-dy*sn; y=o.CY+dx*sn+dy*cs; rd=orad+(p.trad-orad)*e; al=oa+(p.ta-oa)*e; done=false;
+        } else {x=p.tx;y=p.ty;rd=p.trad;al=p.ta;}
+        batcher.put(x,y,rd,al,p.cr,p.cg,p.cb);
+      }
+      ctx.clearRect(0,0,canvas.width,canvas.height); batcher.flush(ctx);
+      if(done){running=false; onDone(); return;}
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    return {stop:function(){running=false;}};
+  }
+
   /* halftone portrait + hover bolding */
   var PORTRAIT_B64=(window.__SITE__ && window.__SITE__.portrait_b64) || "";
   (function(){
@@ -131,27 +195,7 @@
     }
 
     // batched drawing: one path per (quantized color, opacity) bucket rather than one fill per dot
-    var NB=6, Q=6, buckets=new Map();
-    function reset(){buckets.forEach(function(B){B.pts.length=0;});}
-    function put(x,y,r,a,cr,cg,cb){
-      if(r<=0.3||a<=0)return;
-      var qr=Math.min(Q-1,(cr*Q)>>8), qg=Math.min(Q-1,(cg*Q)>>8), qb=Math.min(Q-1,(cb*Q)>>8);
-      var ab=Math.max(0,Math.min(NB-1,Math.ceil(a*NB)-1)), key=((qr*Q+qg)*Q+qb)*NB+ab, B=buckets.get(key);
-      if(!B){
-        B={pts:[],color:'rgb('+Math.round((qr+0.5)*255/Q)+','+Math.round((qg+0.5)*255/Q)+','+Math.round((qb+0.5)*255/Q)+')',alpha:(ab+1)/NB};
-        buckets.set(key,B);
-      }
-      B.pts.push(x,y,r);
-    }
-    function flush(c){
-      buckets.forEach(function(B){
-        var L=B.pts; if(!L.length)return;
-        c.fillStyle=B.color; c.globalAlpha=B.alpha; c.beginPath();
-        for(var j=0;j<L.length;j+=3){c.moveTo(L[j]+L[j+2],L[j+1]);c.arc(L[j],L[j+1],L[j+2],0,6.2832);}
-        c.fill();
-      });
-      c.globalAlpha=1;
-    }
+    var batch=createBatcher(6,6), reset=batch.reset, put=batch.put, flush=batch.flush;
     // the still core of the face is drawn once and reused every frame
     var core=document.createElement('canvas'); core.width=W; core.height=H;
     reset(); dots.forEach(function(p){if(!p.e)put(p.x,p.y,p.r,1,p.cr,p.cg,p.cb);}); flush(core.getContext('2d'));
@@ -192,44 +236,13 @@
 
     // intro: every dot starts in a swirling 3D orb at the center, then spirals out to its spot in the face
     function runIntro(){
-      var CX=W/2, CY=H*0.46, R=W*0.2, F=W*1.1, TILT=0.38, ct=Math.cos(TILT), st=Math.sin(TILT);
-      var HOLD=1500, FLY=1050, el=0, last=null, pts=[], maxD=Math.sqrt(W*W+H*H)/2;
-      function add(tx,ty,trad,ta,cr,cg,cb){
-        var stray=Math.random()<0.06, pr=stray?R*(1.05+Math.random()*0.45):R*Math.pow(Math.random(),0.7);
-        var dn=Math.min(1,Math.sqrt((tx-CX)*(tx-CX)+(ty-CY)*(ty-CY))/maxD);
-        pts.push({tx:tx,ty:ty,trad:trad,ta:ta,cr:cr,cg:cg,cb:cb,pr:pr,
-          th:Math.random()*6.2832, ph:Math.acos(2*Math.random()-1), wob:Math.random()*6.2832,
-          w:(0.9+Math.random()*0.9)*(1.25-0.5*Math.min(1,pr/R)),   // inner dots orbit faster
-          sz:0.45+Math.pow(Math.random(),2.2)*2.1,
-          dl:dn*520+Math.random()*260});                              // center opens first, edges last
-      }
-      dots.forEach(function(p){add(p.x,p.y,p.r,p.a,p.cr,p.cg,p.cb);});
-      motes.forEach(function(m){add(m.x,m.y,m.r,m.a,m.cr,m.cg,m.cb);});
+      var CX=W/2, CY=H*0.46, R=W*0.2, maxD=Math.sqrt(W*W+H*H)/2, targets=[];
+      dots.forEach(function(p){targets.push({tx:p.x,ty:p.y,trad:p.r,ta:p.a,cr:p.cr,cg:p.cg,cb:p.cb});});
+      motes.forEach(function(m){targets.push({tx:m.x,ty:m.y,trad:m.r,ta:m.a,cr:m.cr,cg:m.cg,cb:m.cb});});
       introOn=true;
-      function step(ts){
-        if(!introOn)return;
-        if(last==null)last=ts; el+=Math.min(50,ts-last); last=ts;    // clamp so a background tab doesn't skip the show
-        var t=el/1000, g=Math.min(1,el/450), ge=1-Math.pow(1-g,3), breathe=0.94+0.06*Math.sin(t*2.1), done=true;
-        reset();
-        for(var i=0;i<pts.length;i++){
-          var p=pts[i], a=p.th+p.w*t, ph=p.ph+0.25*Math.sin(t*1.3+p.wob);
-          var sx=p.pr*Math.sin(ph)*Math.cos(a), sz=p.pr*Math.sin(ph)*Math.sin(a), sy=p.pr*Math.cos(ph);
-          var y2=sy*ct-sz*st, z2=sy*st+sz*ct, k=F/(F+z2)*ge*breathe;
-          var ox=CX+sx*k, oy=CY+y2*k, depth=Math.max(0,Math.min(1,(z2/R+1)/2));
-          var oa=(0.8-0.6*depth)*ge, orad=p.sz*k, f=(el-HOLD-p.dl)/FLY, x, y, rd, al;
-          if(f<=0){x=ox;y=oy;rd=orad;al=oa;done=false;}
-          else if(f<1){
-            var e=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;
-            var lx=ox+(p.tx-ox)*e, ly=oy+(p.ty-oy)*e, sw=e*(1-e)*2.4, cs=Math.cos(sw), sn=Math.sin(sw), dx=lx-CX, dy=ly-CY;
-            x=CX+dx*cs-dy*sn; y=CY+dx*sn+dy*cs; rd=orad+(p.trad-orad)*e; al=oa+(p.ta-oa)*e; done=false;
-          } else {x=p.tx;y=p.ty;rd=p.trad;al=p.ta;}
-          put(x,y,rd,al,p.cr,p.cg,p.cb);
-        }
-        ctx.clearRect(0,0,W,H); flush(ctx);
-        if(done){introOn=false; ampStart=performance.now(); frame(0); kick(); return;}
-        requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
+      runOrbIntro(canvas,ctx,batch,orbPoints(targets,CX,CY,R,maxD,1),
+        {CX:CX,CY:CY,R:R,F:W*1.1,TILT:0.38,HOLD:1500,FLY:1050},
+        function(){introOn=false; ampStart=performance.now(); frame(0); kick();});
     }
     if(REDUCED)frame(0); else runIntro();
 
@@ -267,5 +280,81 @@
         kick();
       },{passive:true});
     }
+  })();
+
+  /* project thumbnails: same color-halftone engine, orb intro on scroll-in + hover ripple */
+  (function(){
+    var list=(window.__SITE__ && window.__SITE__.projects_halftone)||[];
+    var byId={}; list.forEach(function(item){byId[item.id]=item;});
+    var REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var HAS_MOUSE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var canvases=document.querySelectorAll('canvas.proj-halftone');
+    if(!canvases.length)return;
+
+    Array.prototype.forEach.call(canvases,function(canvas){
+      var item=byId[canvas.getAttribute('data-project')]; if(!item)return;
+      var bin;
+      try{bin=atob(item.halftone_b64);}catch(e){return;}
+      var v=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)v[i]=bin.charCodeAt(i);
+      var cols=item.cols, rows=item.rows, W=canvas.width, H=canvas.height;
+      var ctx=canvas.getContext('2d'), batch=createBatcher(5,6);
+      var cw=Math.min(W/cols,H/rows)*0.82, ox=(W-cols*cw)/2, oy=(H-rows*cw)/2, rmax=cw/2*0.94;
+      var dots=[], targets=[];
+      for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+        var k=(r*cols+c)*4, a=v[k+3]/255; if(a<=0.03)continue;
+        var x=ox+(c+0.5)*cw, y=oy+(r+0.5)*cw, rad=rmax*a;
+        if(rad<=0.3)continue;
+        var p={x:x,y:y,r:rad,cr:v[k],cg:v[k+1],cb:v[k+2]};
+        dots.push(p); targets.push({tx:x,ty:y,trad:rad,ta:1,cr:p.cr,cg:p.cg,cb:p.cb});
+      }
+      if(!dots.length)return;
+      canvas.parentElement.classList.add('has-halftone');
+
+      var mouse={x:0,y:0,active:false}, t0=performance.now(), raf=null, introOn=false, started=false;
+      var HR=W*0.36, CX=W/2, CY=H/2;
+      function rippleK(x,y,now){
+        var dx=x-mouse.x, dy=y-mouse.y, dd=Math.sqrt(dx*dx+dy*dy);
+        if(dd>=HR)return 1;
+        var f=1-dd/HR, wave=0.5+0.5*Math.cos(dd*0.07-(now-t0)*0.003);
+        return 1+f*f*(0.18+0.75*wave);
+      }
+      function draw(now){
+        batch.reset();
+        var rip=mouse.active;
+        for(var i=0;i<dots.length;i++){
+          var p=dots[i];
+          batch.put(p.x,p.y,rip?Math.min(p.r*rippleK(p.x,p.y,now),rmax*1.3):p.r,1,p.cr,p.cg,p.cb);
+        }
+        ctx.clearRect(0,0,W,H); batch.flush(ctx);
+      }
+      function tick(){raf=null; if(!mouse.active)return; draw(performance.now()); raf=requestAnimationFrame(tick);}
+      function kick(){if(raf||introOn||!mouse.active||!started)return; raf=requestAnimationFrame(tick);}
+      function hoverOff(){if(!mouse.active||introOn)return; mouse.active=false; draw(performance.now());}
+      function update(e){
+        if(introOn||!HAS_MOUSE)return;
+        var b=canvas.getBoundingClientRect();
+        mouse.x=(e.clientX-b.left)/b.width*W; mouse.y=(e.clientY-b.top)/b.height*H;
+        mouse.active=true; kick();
+      }
+      function startIntro(){
+        if(started)return; started=true;
+        if(REDUCED){draw(performance.now());return;}
+        introOn=true;
+        runOrbIntro(canvas,ctx,batch,orbPoints(targets,CX,CY,W*0.14,Math.sqrt(W*W+H*H)/2,0.4),
+          {CX:CX,CY:CY,R:W*0.14,F:W*0.9,TILT:0.35,HOLD:500,FLY:650},
+          function(){introOn=false; draw(performance.now());});
+      }
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){
+          if(es[0].isIntersecting){startIntro();}
+        },{threshold:0.25}).observe(canvas);
+      } else startIntro();
+      if(HAS_MOUSE){
+        var thumb=canvas.parentElement;
+        thumb.addEventListener('mouseenter',update);
+        thumb.addEventListener('mousemove',update);
+        thumb.addEventListener('mouseleave',hoverOff);
+      }
+    });
   })();
 

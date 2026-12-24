@@ -58,6 +58,7 @@
       <article class="proj reveal">
         <div class="thumb" style="background:linear-gradient(135deg,{{ fm.gradient }});">
           <img class="emoji" src="{{ get_url(path=fm.emoji) }}" alt="" {% if fm.emoji_width %}width="{{ fm.emoji_width }}" height="{{ fm.emoji_width }}"{% endif %}/>
+          <canvas class="proj-halftone" data-project="{{ fm.emoji }}" width="320" height="200" aria-hidden="true"></canvas>
         </div>
         <div>
           <div class="ptitle">{{ item.title }}</div>

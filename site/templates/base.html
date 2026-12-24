@@ -16,6 +16,7 @@
   <link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS" href="{% if lang == 'en' %}/en/rss.xml{% else %}/rss.xml{% endif %}" />
   {% endif %}
   {% set portrait = load_data(path="data/portrait.toml", required=false) %}
+  {% set projects_halftone = load_data(path="data/projects.toml", required=false) %}
   {% if lang == "en" %}
     {% set taglines_data = load_data(path="data/taglines.en.toml", required=false) %}
     {% set home_url = "/en/" %}
@@ -39,6 +40,7 @@
       portrait_cols: {% if portrait %}{{ portrait.cols | json_encode | safe }}{% else %}80{% endif %},
       portrait_rows: {% if portrait %}{{ portrait.rows | json_encode | safe }}{% else %}96{% endif %},
       portrait_channels: {% if portrait %}{{ portrait.channels | default(value=1) | json_encode | safe }}{% else %}1{% endif %},
+      projects_halftone: {% if projects_halftone %}{{ projects_halftone.project | json_encode | safe }}{% else %}[]{% endif %},
       api_base: {{ config.extra.api_base | json_encode | safe }}
     };
   </script>
