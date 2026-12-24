@@ -1,21 +1,21 @@
 +++
 title = "From JPEG to Halftone Portrait"
 date = 2026-12-21
-summary = "How a portrait becomes a 7,680-byte grayscale payload that animates as a halftone canvas without shipping a single raster image."
+summary = "How a portrait becomes a 17,280-byte grayscale payload that animates as a halftone canvas without shipping a single raster image."
 +++
 
 The hero portrait is built from a single byte stream rather than a decoded image in the browser. That choice keeps the runtime dependency-free and makes the visual deterministic across devices.
 
 ## Build-time pipeline
 
-`scripts/encode_portrait.py` reads `site/static/img/portrait.jpg`, crops it to a `5:6` ratio with a slight top bias so the head and shoulders sit naturally, resizes with Lanczos filtering to `80 x 96`, and applies a linear contrast stretch:
+`scripts/encode_portrait.py` reads `site/static/img/portrait.jpg`, crops it to a `5:6` ratio with a slight top bias so the head and shoulders sit naturally, resizes with Lanczos filtering to `120 x 144`, and applies a linear contrast stretch:
 
 ```python
-scale = 255.0 / (235 - 45)
-value = clamp(round((pixel - 45) * scale), 0, 255)
+scale = 255.0 / (240 - 50)
+value = clamp(round((pixel - 50) * scale), 0, 255)
 ```
 
-The result is 7,680 bytes encoded as 10,240 base64 characters and written to `site/data/portrait.toml`. Zola exposes it to templates as `data.portrait.halftone_b64`, which `base.html` injects into `window.__SITE__`.
+A feathered 1.35x local contrast boost around the face box keeps eyes, nose, and mouth legible at dot-matrix resolution instead of flattening into a single grey mass. The result is 17,280 bytes encoded as 23,040 base64 characters and written to `site/data/portrait.toml`. Zola exposes it to templates as `data.portrait.halftone_b64` alongside `cols` and `rows`, which `base.html` injects into `window.__SITE__`.
 
 ## Runtime rendering
 

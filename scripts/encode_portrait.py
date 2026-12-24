@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Encode site/static/img/portrait.jpg into Zola data for the halftone canvas.
 
-The hero canvas renders an 80x96 grid of brightness bytes (0-255). This script
-reproduces the source site's contrast curve so the original canvas engine can
-run unchanged: dark hair/clothes crush toward black, white backdrop stays white,
-and midtones on the face remain readable.
+The hero canvas renders a COLS x ROWS grid of brightness bytes (0-255). A
+higher grid density than the original 80x96 keeps facial features legible while
+the reduced dot-radius factor preserves the distinct dotted halftone look. The
+face region gets a mild local contrast boost so eyes, nose, and mouth remain
+readable instead of flattening into a single grey mass.
 
 Usage:
     python3 scripts/encode_portrait.py          # regenerate data/portrait.toml
@@ -23,15 +24,18 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "site" / "static" / "img" / "portrait.jpg"
 OUTPUT = ROOT / "site" / "data" / "portrait.toml"
 
-COLS = 80
-ROWS = 96
-CONTRAST_LOW = 45
-CONTRAST_HIGH = 235
+COLS = 120
+ROWS = 144
+CONTRAST_LOW = 50
+CONTRAST_HIGH = 240
 CROP_TOP_BIAS = 0.42
+FACE_BOOST = 1.35
+FACE_BOX = (0.30, 0.20, 0.72, 0.62)  # normalized x0, y0, x1, y1
+FACE_PIVOT = 175
 
 
 def encode(source: Path = SOURCE) -> str:
-    """Return the base64-encoded 80x96 grayscale byte stream."""
+    """Return the base64-encoded COLS x ROWS grayscale byte stream."""
     with Image.open(source) as raw:
         gray = raw.convert("L")
     w, h = gray.size
@@ -46,11 +50,24 @@ def encode(source: Path = SOURCE) -> str:
         crop = gray.crop((0, top, w, top + target_h))
 
     small = crop.resize((COLS, ROWS), Image.LANCZOS)
-    scale = 255.0 / (CONTRAST_HIGH - CONTRAST_LOW)
-    values = bytes(
-        max(0, min(255, round((pixel - CONTRAST_LOW) * scale)))
-        for pixel in small.tobytes()
-    )
+    lut = [
+        max(0, min(255, round((p - CONTRAST_LOW) * 255.0 / (CONTRAST_HIGH - CONTRAST_LOW))))
+        for p in range(256)
+    ]
+    small = small.point(lut)
+
+    px = small.load()
+    x0, x1 = int(COLS * FACE_BOX[0]), int(COLS * FACE_BOX[2])
+    y0, y1 = int(ROWS * FACE_BOX[1]), int(ROWS * FACE_BOX[3])
+    feather = 6
+    for y in range(y0, y1):
+        fy = min(1.0, (y - y0) / feather, (y1 - 1 - y) / feather)
+        for x in range(x0, x1):
+            fx = min(1.0, (x - x0) / feather, (x1 - 1 - x) / feather)
+            k = 1.0 + (FACE_BOOST - 1.0) * fx * fy
+            px[x, y] = max(0, min(255, round(FACE_PIVOT + (px[x, y] - FACE_PIVOT) * k)))
+
+    values = small.tobytes()
     assert len(values) == COLS * ROWS
     return base64.b64encode(values).decode("ascii")
 

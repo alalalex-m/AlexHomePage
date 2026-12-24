@@ -1,55 +1,58 @@
 # Zola site configuration — the single source of truth for site metadata.
 base_url = "https://alex-homepage.alexandermcandrewog.workers.dev"
-title = "Alex"
-description = "Alex's personal homepage — systems, Rust, edge computing, and things built from scratch."
-default_language = "en"
+title = "石浩廷 · Haoting Shi"
+description = "石浩廷的个人主页 — Agent Engineer，AI Harness & Infra Engineer，Multi-Agent 与 AIOps。"
+default_language = "zh-CN"
 generate_feeds = true
 feed_filenames = ["rss.xml"]
 build_search_index = false
 
 [extra]
-full_name = "Alex"
-greeting_name = "Alex"
+full_name = "石浩廷"
+greeting_name = "石浩廷"
+headline = "Agent Engineer | AI Harness & Infra Engineer | Multi-Agent & AIOps"
+location = "苏州 / 杭州"
 footer_note = "Built with Zola, Rust & Cloudflare Workers"
-birthday = "2001-01-01"
-email = "hello@alexhomepage.dev"
+since = "2020-03-01"
+email = "alexandermcandrewog@gmail.com"
+phone = "+86 13572955883"
 github = "https://github.com/alalalex-m"
-linkedin = "https://www.linkedin.com/in/alalalex-m"
-portrait_alt = "Halftone portrait of Alex"
+linkedin = "https://www.linkedin.com/in/haoting-shi-54103a268/"
+portrait_alt = "石浩廷的半色调点阵肖像"
 api_base = "/api"
 
 # Rotating hero taglines. Each entry renders word-by-word with a linkable keyword.
 [[extra.tagline]]
 before = "I build"
-kw = "Rust systems"
-href = "https://www.rust-lang.org"
-after = "and edge services that stay fast under pressure."
+kw = "Multi-Agent systems"
+href = "https://github.com/alalalex-m"
+after = "for production AIOps and SRE workflows."
 hold_ms = 4200
 
 [[extra.tagline]]
-before = "I write"
-kw = "Zola"
-href = "https://www.getzola.org"
-after = "content, Markdown first, templates second."
-hold_ms = 3600
+before = "I engineer"
+kw = "LLM Harness"
+href = "https://modelcontextprotocol.io"
+after = "with MCP tool calling, context engineering and guardrails."
+hold_ms = 4200
 
 [[extra.tagline]]
 before = "I ship"
-kw = "Cloudflare Workers"
-href = "https://workers.cloudflare.com"
-after = "with KV-backed state and zero server babysitting."
-hold_ms = 4200
-
-[[extra.tagline]]
-before = "I care about"
-kw = "CI/CD"
-href = "https://github.com/features/actions"
-after = "that turns a git push into a verified deployment."
+kw = "Cloud-Native platforms"
+href = "https://www.cncf.io"
+after = "with 100% SLA and cross-AZ resilience."
 hold_ms = 3800
 
 [[extra.tagline]]
-before = "I'm currently exploring"
-kw = "WebAssembly"
-href = "https://webassembly.org"
-after = "at the edge and on the client."
+before = "I work at"
+kw = "Huawei"
+href = "https://www.huawei.com"
+after = "building Agent frameworks and R&D IT operations."
+hold_ms = 3800
+
+[[extra.tagline]]
+before = "I also build"
+kw = "iOS & WeChat apps"
+href = "https://github.com/alalalex-m"
+after = "from scratch — 20+ software projects shipped."
 hold_ms = 3800

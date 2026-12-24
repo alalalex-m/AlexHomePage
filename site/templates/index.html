@@ -3,6 +3,9 @@
 {% block content %}
 {% set experience = get_section(path="experience/_index.md") %}
 {% set projects = get_section(path="projects/_index.md") %}
+{% set skills = get_section(path="skills/_index.md") %}
+{% set education = get_section(path="education/_index.md") %}
+{% set awards = get_section(path="awards/_index.md") %}
 {% set writing = get_section(path="writing/_index.md") %}
 <main class="wrap">
 
@@ -18,8 +21,12 @@
           <a href="{{ config.extra.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><img class="icon" src="/img/icons/linkedin.svg" alt="" /></a>
           <a href="mailto:{{ config.extra.email }}" aria-label="Email"><img class="icon" src="/img/icons/mail.svg" alt="" /></a>
         </div>
-        <div class="print-contact" aria-hidden="true"></div>
-        <div class="age">I'm <span class="num" id="ageNum">25.000000000</span> years old<span class="refresh">&#8635;</span></div>
+        <div class="print-contact" aria-hidden="true">
+          <span>{{ config.extra.email }}</span>
+          <span>{{ config.extra.phone }}</span>
+          <span>{{ config.extra.location }}</span>
+        </div>
+        <div class="age">写软件第 <span class="num" id="ageNum">6.000000000</span> 年<span class="refresh">&#8635;</span></div>
       </div>
       <div class="portrait-wrap">
         <canvas class="portrait" id="portrait" width="500" height="600" aria-label="{{ config.extra.portrait_alt }}"></canvas>
@@ -30,7 +37,7 @@
 
   <!-- EXPERIENCE -->
   <section class="block" id="experience">
-    <h2 class="sec reveal">Experience</h2>
+    <h2 class="sec reveal">工作经历</h2>
     <div class="timeline">
       {% for xp in experience.pages %}
       {% set fm = xp.extra %}
@@ -39,7 +46,7 @@
           <div class="logo"><img src="{{ get_url(path=fm.logo) }}" alt="{{ fm.logo_alt | default(value='') }}"/></div>
           <div class="xp-head">
             <div class="title">{{ xp.title }}</div>
-            <div class="company"><a href="{{ fm.company_url }}" target="_blank" rel="noopener">{{ fm.company }}</a>{% if fm.badge %}<img class="yctag" src="{{ get_url(path=fm.badge) }}" alt="{{ fm.badge_alt | default(value='') }}" title="{{ fm.badge_alt | default(value='') }}" />{% endif %}</div>
+            <div class="company">{% if fm.company_url %}<a href="{{ fm.company_url }}" target="_blank" rel="noopener">{{ fm.company }}</a>{% else %}{{ fm.company }}{% endif %}</div>
             <div class="dates">{{ fm.dates }}</div>
             <div class="loc">{{ fm.location }}</div>
           </div>
@@ -52,7 +59,7 @@
 
   <!-- PROJECTS -->
   <section class="block" id="projects">
-    <h2 class="sec reveal">Projects</h2>
+    <h2 class="sec reveal">项目经历</h2>
     <div class="proj-list">
       {% for item in projects.pages %}
       {% set fm = item.extra %}
@@ -64,10 +71,12 @@
           <div class="ptitle">{{ item.title }}</div>
           <div class="pdates">{{ fm.dates }}</div>
           <p>{{ item.summary | default(value='') }}</p>
+          <div class="xp-desc">{{ item.content | safe }}</div>
           <div class="plinks">
             {% if fm.github %}<a href="{{ fm.github }}" target="_blank" rel="noopener"><img class="icon" src="/img/icons/github.svg" alt="" />GitHub</a>{% endif %}
             {% if fm.demo %}<a href="{{ fm.demo }}" target="_blank" rel="noopener">Live demo</a>{% endif %}
             {% if fm.article %}<a href="{{ get_url(path=fm.article) }}">Write-up</a>{% endif %}
+            {% if fm.private %}<span class="private">内部项目 · 未公开源码</span>{% endif %}
           </div>
         </div>
       </article>
@@ -75,9 +84,56 @@
     </div>
   </section>
 
+  <!-- SKILLS -->
+  <section class="block" id="skills">
+    <h2 class="sec reveal">专业技能</h2>
+    <div class="skill-grid">
+      {% for s in skills.pages %}
+      <article class="skill-card reveal">
+        <h3>{{ s.title }}</h3>
+        <div class="skill-tags">
+          {% for tag in s.extra.tags %}<span class="skill-tag">{{ tag }}</span>{% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="lang-line reveal">
+      <strong>语言能力</strong>
+      <span>英文（工作语言） — TOEFL iBT 116/120 (Speaking 30/30, 2023) | CET-6</span>
+      <span>中文 — 母语</span>
+    </div>
+  </section>
+
+  <!-- EDUCATION & AWARDS -->
+  <section class="block" id="education">
+    <h2 class="sec reveal">教育与荣誉</h2>
+    <div class="edu-list">
+      {% for e in education.pages %}
+      {% set fm = e.extra %}
+      <article class="edu-card reveal">
+        <div class="edu-head">
+          <div class="title">{{ e.title }} — {{ fm.degree }}, {{ fm.area }}</div>
+          <div class="dates">{{ fm.dates }}</div>
+          <div class="loc">{{ fm.location }}</div>
+        </div>
+        <div class="xp-desc">{{ e.content | safe }}</div>
+      </article>
+      {% endfor %}
+    </div>
+    <h3 class="sub-sec reveal">荣誉、认证与知识产权</h3>
+    <div class="award-list">
+      {% for a in awards.pages %}
+      <article class="award reveal">
+        <div class="award-top"><span class="award-title">{{ a.title }}</span><span class="award-date">{{ a.extra.dates }}</span></div>
+        <p>{{ a.content | safe }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
   <!-- WRITING -->
   <section class="block" id="writing">
-    <h2 class="sec reveal">Writing</h2>
+    <h2 class="sec reveal">工程随笔</h2>
     <div class="writing-list">
       {% for post in writing.pages %}
       <article class="post reveal">
@@ -88,13 +144,13 @@
         <p>{{ post.summary | default(value='') }}</p>
       </article>
       {% endfor %}
-      <div class="writing-more"><a href="{{ writing.permalink }}">All writing &rarr;</a></div>
+      <div class="writing-more"><a href="{{ writing.permalink }}">全部文章 &rarr;</a></div>
     </div>
   </section>
 
   <!-- EDGE STATE (Cloudflare Worker + KV) -->
   <section class="block" id="guestbook">
-    <h2 class="sec reveal">Guestbook</h2>
+    <h2 class="sec reveal">留言板</h2>
     <div class="edge-panel reveal">
       <div class="edge-stat">
         <span class="edge-label">Visits</span>

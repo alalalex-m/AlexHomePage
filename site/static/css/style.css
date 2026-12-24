@@ -188,6 +188,35 @@
   .guest-list .g-msg{color:#333}
   .edge-offline{font-size:13px;color:var(--faint);font-family:var(--mono)}
 
+  /* RESUME CONTENT: lists, skills, education, awards */
+  .xp-desc ul{margin:8px 0 0;padding-left:20px}
+  .xp-desc li{margin:0 0 7px;font-size:14.5px;line-height:1.68;color:#2b2b2b}
+  .xp-desc li:last-child{margin-bottom:0}
+  .xp-desc li b,.xp-desc li strong{color:var(--ink);font-weight:650}
+  .proj .xp-desc{margin-top:10px}
+  .proj .xp-desc ul{margin-top:0}
+  .proj .xp-desc li{font-size:13.8px;line-height:1.62}
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
+  .skill-card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:#fafaf8}
+  .skill-card h3{margin:0 0 14px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:7px}
+  .skill-tag{font-family:var(--mono);font-size:11.5px;line-height:1.4;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#222}
+  .lang-line{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:18px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;color:#333}
+  .lang-line strong{font-size:13px;color:var(--ink)}
+  .edu-list{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+  .edu-card{border:1px solid var(--line);border-radius:14px;padding:18px 22px;background:#fafaf8}
+  .edu-head .title{font-size:16px;font-weight:700}
+  .edu-head .dates{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:3px}
+  .edu-head .loc{font-size:12.5px;color:var(--faint);margin-top:2px}
+  .sub-sec{font-size:18px;font-weight:700;margin:34px 0 14px;letter-spacing:-.01em}
+  .award-list{display:flex;flex-direction:column;gap:10px}
+  .award{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fff}
+  .award-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+  .award-title{font-size:14.5px;font-weight:650}
+  .award-date{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .award p{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:#333}
+  .award p p{margin:0}
+
   @media print{
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
     html{scroll-behavior:auto}
@@ -235,6 +264,19 @@
     .plinks a{font-size:12px;border-bottom-width:1.5px}
     .plinks svg{width:13px;height:13px}
     .plinks .private{font-size:12px}
+    .xp-desc ul{padding-left:16px;margin:5px 0 0}
+    .xp-desc li,.proj .xp-desc li{font-size:11.8px;line-height:1.48;margin:0 0 4px}
+    .skill-grid{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+    .skill-card{padding:12px 14px;break-inside:avoid}
+    .skill-card h3{font-size:13px;margin-bottom:8px}
+    .skill-tag{font-size:9.5px;padding:3px 6px}
+    .lang-line{font-size:11px;padding:10px 12px;margin-top:10px}
+    .edu-card,.award{padding:10px 14px;break-inside:avoid}
+    .edu-head .title{font-size:14px}
+    .award-title{font-size:12.5px}
+    .award p{font-size:11.5px}
+    .sub-sec{font-size:15px;margin:18px 0 8px}
+    #skills,#education,#writing{break-inside:auto}
     footer{margin-top:22px;padding:12px 0 0}
     footer .fnote{font-size:10.5px}
   }

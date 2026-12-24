@@ -28,7 +28,7 @@
       setTimeout(function(){
         el.style.transition='opacity .45s ease';el.style.opacity='0';
         setTimeout(function(){el.style.opacity='1';el.style.transition='';idx=(idx+1)%taglines.length;render(idx);},480);
-      },delay+t.hold);
+      },delay+(t.hold_ms||t.hold||3500));
     }
     render(0);
   })();
@@ -75,8 +75,8 @@
     var canvas=document.getElementById('portrait'); if(!canvas)return;
     var ctx=canvas.getContext('2d'), W=canvas.width, H=canvas.height;
     var data=null;
-    try{var bin=atob(PORTRAIT_B64);var v=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)v[i]=bin.charCodeAt(i);data={cols:80,rows:96,vals:v};}catch(e){}
-    var cols=data?data.cols:74, rows=data?data.rows:Math.round(cols*H/W), cw=W/cols, ch=H/rows, rmax=Math.min(cw,ch)/2*0.98, MAXR=cw/2*2.2;
+    try{var bin=atob(PORTRAIT_B64);var v=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)v[i]=bin.charCodeAt(i);var sc=window.__SITE__||{};data={cols:sc.portrait_cols||80,rows:sc.portrait_rows||96,vals:v};}catch(e){}
+    var cols=data?data.cols:74, rows=data?data.rows:Math.round(cols*H/W), cw=W/cols, ch=H/rows, rmax=Math.min(cw,ch)/2*0.86, MAXR=cw/2*2.2;
     function bright(c,r){
       if(data)return data.vals[r*cols+c]/255;
       var x=(c+0.5)/cols,y=(r+0.5)/rows,b=1,dx=(x-0.5)/0.2,dy=(y-0.36)/0.25;
@@ -88,7 +88,7 @@
     // soft edge on the bottom half: one narrow, even feather along the shoulders and where the shirt meets the
     // canvas border, so it never reads as a hard crop. Dots there shrink a little, thin out slightly and drift; a few
     // loose motes float nearby. The head keeps its crisp outline.
-    var EMPTY=0.837, BAND=3.5, N=cols*rows, bg=new Uint8Array(N), dist=new Float32Array(N), stack=[];
+    var EMPTY=0.837, BAND=4.5, N=cols*rows, bg=new Uint8Array(N), dist=new Float32Array(N), stack=[];
     // background = empty cells connected to the border (bright spots inside the face don't count as edges)
     for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
       if((r==0||c==0||r==rows-1||c==cols-1)&&bright(c,r)>=EMPTY){bg[r*cols+c]=1;stack.push(c,r);}
