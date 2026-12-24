@@ -15,15 +15,8 @@
       <div class="hero-left">
         <h1 class="hey">{{ trans(key="hey") }} <span class="name" id="name" data-name="{{ trans(key='greeting_name') }}">{{ trans(key="greeting_name") }}</span>,</h1>
         <div class="tagline" id="tagline"></div>
-        <div class="tagline tagline-print" aria-hidden="true"></div>
         <div class="socials">
           <a href="{{ config.extra.github }}" target="_blank" rel="noopener" aria-label="GitHub"><img class="icon" src="/img/icons/github.svg" alt="" /></a>
-        </div>
-        <div class="print-contact" aria-hidden="true">
-          <span>{{ config.extra.full_name }} / {{ config.extra.alias }}</span>
-          <span>{{ config.extra.email }}</span>
-          <span>{{ config.extra.phone }}</span>
-          <span>{{ config.extra.location }}</span>
         </div>
         <div class="age">{{ trans(key="age_label") }} <span class="num" id="ageNum">24.000000000</span> {{ trans(key="age_unit") }}<span class="refresh">&#8635;</span></div>
       </div>
@@ -131,6 +124,7 @@
   </section>
 
   <!-- WRITING -->
+  {% if writing.pages %}
   <section class="block" id="writing">
     <h2 class="sec reveal">{{ trans(key="sec_writing") }}</h2>
     <div class="writing-list">
@@ -146,6 +140,7 @@
       <div class="writing-more"><a href="{{ writing.permalink }}">{{ trans(key="writing_more") }}</a></div>
     </div>
   </section>
+  {% endif %}
 
   <!-- EDGE STATE (Cloudflare Worker + KV) -->
   <section class="block" id="guestbook">
@@ -166,12 +161,6 @@
     </div>
     <ul class="guest-list" id="guestList"></ul>
   </section>
-
-  <!-- EXPORT -->
-  <div class="export-sec">
-    <button class="export-btn" id="exportPdf" type="button"><img class="icon" src="/img/icons/download.svg" alt="" />{{ trans(key="export_pdf") }}</button>
-    <div class="export-note">{{ trans(key="export_note") }}</div>
-  </div>
 
 </main>
 {% endblock content %}

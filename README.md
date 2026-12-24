@@ -15,7 +15,7 @@ AlexHomePage/
 │   ├── Cargo.toml
 │   └── src/lib.rs           # /api/* routes backed by KV
 ├── scripts/
-│   └── encode_portrait.py   # JPEG -> 120x144 grayscale -> Zola TOML
+│   └── encode_portrait.py   # JPEG -> 120x144 RGBA color halftone -> Zola TOML
 ├── .github/workflows/
 │   └── ci-deploy.yml        # Quality gates + Cloudflare deployment
 ├── wrangler.toml            # Assets + KV bindings, single Worker entry
@@ -120,6 +120,6 @@ npx wrangler dev
 **Rationale:** Content and API schema evolve together; one PR can add a guestbook UI and its validation rule atomically. Caching Cargo dependencies and failing on `zola check`, `cargo test`, `clippy -D warnings`, and `cargo fmt --check` make the deployment reproducible and auditable.
 
 ### ADR-006 — Halftone portrait as generated data
-**Decision:** `site/static/img/portrait.jpg` is the source of truth; `scripts/encode_portrait.py` derives the 80×96 grayscale byte stream into `site/data/portrait.toml`, which Zola injects as `window.__SITE__.portrait_b64`.
+**Decision:** `site/static/img/portrait.jpg` is the source of truth; `scripts/encode_portrait.py` derives a 120×144 RGBA byte stream into `site/data/portrait.toml` — RGB carries the lifted dot color and alpha carries the contrast-stretched luminance that drives dot radius and feathering — which Zola injects as `window.__SITE__.portrait_b64`.
 
 **Rationale:** The original canvas engine decodes a fixed-size brightness buffer. Generating it at build time keeps a human-editable JPEG in the repo, avoids hand-editing base64, and lets CI assert with `--check` that the checked-in data always matches the image.

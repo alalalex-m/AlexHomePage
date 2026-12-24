@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Encode site/static/img/portrait.jpg into Zola data for the halftone canvas.
+"""Encode site/static/img/portrait.jpg into Zola data for the color halftone canvas.
 
-The hero canvas renders a COLS x ROWS grid of brightness bytes (0-255). A
-higher grid density than the original 80x96 keeps facial features legible while
-the reduced dot-radius factor preserves the distinct dotted halftone look. The
-face region gets a mild local contrast boost so eyes, nose, and mouth remain
-readable instead of flattening into a single grey mass.
+The hero canvas renders a COLS x ROWS grid of RGBA bytes:
+  - R, G, B: the dot's color, lifted so even small dots keep a readable hue
+  - A: the original contrast-stretched luminance, which drives dot radius and
+       the edge-feathering / face-enhancement logic in static/js/app.js
+
+A 120x144 grid keeps facial features legible while preserving the dotted look.
+The face region gets a mild local contrast boost on the luminance channel so
+eyes, nose, and mouth remain crisp instead of flattening into one mass.
 
 Usage:
     python3 scripts/encode_portrait.py          # regenerate data/portrait.toml
@@ -26,50 +29,73 @@ OUTPUT = ROOT / "site" / "data" / "portrait.toml"
 
 COLS = 120
 ROWS = 144
+CHANNELS = 4
 CONTRAST_LOW = 50
 CONTRAST_HIGH = 240
 CROP_TOP_BIAS = 0.42
 FACE_BOOST = 1.35
 FACE_BOX = (0.30, 0.20, 0.72, 0.62)  # normalized x0, y0, x1, y1
 FACE_PIVOT = 175
+SATURATION = 1.18
+DOT_LUMA_LOW = 0.38
+DOT_LUMA_HIGH = 0.90
 
 
 def encode(source: Path = SOURCE) -> str:
-    """Return the base64-encoded COLS x ROWS grayscale byte stream."""
+    """Return the base64-encoded COLS x ROWS RGBA byte stream."""
     with Image.open(source) as raw:
-        gray = raw.convert("L")
-    w, h = gray.size
+        rgb = raw.convert("RGB")
+    w, h = rgb.size
     target_h = round(w * ROWS / COLS)
     if target_h > h:
         target_h = h
         target_w = round(h * COLS / ROWS)
         left = (w - target_w) // 2
-        crop = gray.crop((left, 0, left + target_w, h))
+        crop = rgb.crop((left, 0, left + target_w, h))
     else:
         top = max(0, int((h - target_h) * CROP_TOP_BIAS))
-        crop = gray.crop((0, top, w, top + target_h))
+        crop = rgb.crop((0, top, w, top + target_h))
 
     small = crop.resize((COLS, ROWS), Image.LANCZOS)
+    ycbcr = small.convert("YCbCr")
+    y, cb, cr = ycbcr.split()
     lut = [
         max(0, min(255, round((p - CONTRAST_LOW) * 255.0 / (CONTRAST_HIGH - CONTRAST_LOW))))
         for p in range(256)
     ]
-    small = small.point(lut)
+    y = y.point(lut)
 
-    px = small.load()
+    yp = y.load()
     x0, x1 = int(COLS * FACE_BOX[0]), int(COLS * FACE_BOX[2])
     y0, y1 = int(ROWS * FACE_BOX[1]), int(ROWS * FACE_BOX[3])
     feather = 6
-    for y in range(y0, y1):
-        fy = min(1.0, (y - y0) / feather, (y1 - 1 - y) / feather)
-        for x in range(x0, x1):
-            fx = min(1.0, (x - x0) / feather, (x1 - 1 - x) / feather)
+    for j in range(y0, y1):
+        fy = min(1.0, (j - y0) / feather, (y1 - 1 - j) / feather)
+        for i in range(x0, x1):
+            fx = min(1.0, (i - x0) / feather, (x1 - 1 - i) / feather)
             k = 1.0 + (FACE_BOOST - 1.0) * fx * fy
-            px[x, y] = max(0, min(255, round(FACE_PIVOT + (px[x, y] - FACE_PIVOT) * k)))
+            yp[i, j] = max(0, min(255, round(FACE_PIVOT + (yp[i, j] - FACE_PIVOT) * k)))
 
-    values = small.tobytes()
-    assert len(values) == COLS * ROWS
-    return base64.b64encode(values).decode("ascii")
+    def chroma(v: int) -> int:
+        return max(0, min(255, round(128 + (v - 128) * SATURATION)))
+
+    color = Image.merge("YCbCr", (y, cb.point(chroma), cr.point(chroma))).convert("RGB")
+    cp = color.load()
+    out = bytearray(COLS * ROWS * CHANNELS)
+    for j in range(ROWS):
+        for i in range(COLS):
+            r, g, b = cp[i, j]
+            lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+            target = DOT_LUMA_LOW + (DOT_LUMA_HIGH - DOT_LUMA_LOW) * (lum ** 0.85)
+            scale = target / max(lum, 0.05)
+            o = (j * COLS + i) * CHANNELS
+            out[o] = max(0, min(255, round(r * scale)))
+            out[o + 1] = max(0, min(255, round(g * scale)))
+            out[o + 2] = max(0, min(255, round(b * scale)))
+            out[o + 3] = yp[i, j]
+
+    assert len(out) == COLS * ROWS * CHANNELS
+    return base64.b64encode(bytes(out)).decode("ascii")
 
 
 def render() -> str:
@@ -79,6 +105,7 @@ def render() -> str:
         f"# Source: {SOURCE.relative_to(ROOT)}\n"
         f"cols = {COLS}\n"
         f"rows = {ROWS}\n"
+        f"channels = {CHANNELS}\n"
         f'halftone_b64 = "{b64}"\n'
     )
 
@@ -94,7 +121,8 @@ def main() -> None:
         return
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(expected, encoding="utf-8")
-    print(f"wrote {OUTPUT} ({len(expected)} bytes from {COLS}x{ROWS} grayscale)")
+    print(f"wrote {OUTPUT} ({len(expected)} bytes from {COLS}x{ROWS} RGBA)")
+    print(f"base64 payload: {len(expected.splitlines()[-1]) - len('halftone_b64 = \"\"')} chars")
 
 
 if __name__ == "__main__":
