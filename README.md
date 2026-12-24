@@ -126,3 +126,8 @@ npx wrangler dev
 **Decision:** `site/static/img/portrait.jpg` and each project's `emoji` icon are the sources of truth; `scripts/encode_portrait.py` and `scripts/encode_projects.py` derive RGBA byte streams into `site/data/portrait.toml` and `site/data/projects.toml`. Zola injects them as `window.__SITE__.portrait_b64` and `projects_halftone`, and `static/js/app.js` renders both through one shared color-batcher + 3D orb-intro engine.
 
 **Rationale:** Generating dot grids at build time keeps human-editable images in the repo, avoids hand-editing base64, reuses the hero's visual language on every project card (orb assembly on scroll-in, hover ripple), and lets CI assert with `--check` that checked-in data always matches the source images.
+
+### ADR-007 — Scroll-in dot assembly for every block, including text
+**Decision:** `static/js/app.js` rasterizes each `.reveal` block's text (via `Range.getClientRects()` + computed typography) and logos into a color-dot grid on a fixed `#revealFx` canvas, then flies the dots in from above with a top-to-bottom stagger before fading in the real DOM. `base.html` sets `html.js` so content is only hidden when JS is active, and `prefers-reduced-motion` skips the effect.
+
+**Rationale:** Keeps the hero/project halftone language consistent across the entire page without shipping a rasterized copy of the text — real DOM text stays selectable, searchable and accessible, while every scrolled-in section is literally assembled from flying dots.
