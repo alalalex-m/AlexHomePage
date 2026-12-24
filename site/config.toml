@@ -1,31 +1,30 @@
 # Zola site configuration — the single source of truth for site metadata.
 # Native multilingual: default zh-CN at "/", English at "/en/".
 base_url = "https://alex-homepage.alexandermcandrewog.workers.dev"
-title = "石浩廷 · Alexander McAndrew"
-description = "石浩廷（Alexander McAndrew）的个人主页 — Agent Engineer，AI Harness & Infra Engineer，Multi-Agent 与 AIOps。"
+title = "AlxXxlA · 6God"
+description = "AlxXxlA（6God）的个人主页 — Agent Engineer，AI Harness & Infra Engineer，Multi-Agent 与 AIOps。"
 default_language = "zh-CN"
 generate_feeds = true
 feed_filenames = ["rss.xml"]
 build_search_index = false
 
 [extra]
-full_name = "石浩廷"
-english_name = "Alexander McAndrew"
+full_name = "AlxXxlA"
+alias = "6God"
 location = "苏州 / 杭州"
 footer_note = "Built with Zola, Rust & Cloudflare Workers"
 birthday = "2002-05-18"
 email = "alexandermcandrewog@gmail.com"
 phone = "+86 13572955883"
 github = "https://github.com/alalalex-m"
-linkedin = "https://www.linkedin.com/in/haoting-shi-54103a268/"
 api_base = "/api"
 
 # Default-language (zh-CN) UI strings, read through trans(key="...").
 [translations]
-favicon_char = "石"
-greeting_name = "石浩廷"
-hey = "Hey, I'm"
-portrait_alt = "石浩廷的半色调点阵肖像"
+favicon_char = "A"
+greeting_name = "AlxXxlA"
+hey = "你好，我是"
+portrait_alt = "AlxXxlA 的半色调点阵肖像"
 age_label = "年龄"
 age_unit = "岁"
 lang_switch = "EN"
@@ -61,16 +60,16 @@ live_demo = "Live demo"
 writeup = "Write-up"
 
 [languages.en]
-title = "Alexander McAndrew · Haoting Shi"
-description = "Alexander McAndrew (Haoting Shi) — Agent Engineer, AI Harness & Infra Engineer, Multi-Agent & AIOps."
+title = "AlxXxlA · 6God"
+description = "AlxXxlA (6God) — Agent Engineer, AI Harness & Infra Engineer, Multi-Agent & AIOps."
 generate_feeds = true
 feed_filenames = ["rss.xml"]
 
 [languages.en.translations]
 favicon_char = "A"
-greeting_name = "Alexander"
+greeting_name = "AlxXxlA"
 hey = "Hey, I'm"
-portrait_alt = "Halftone dot-matrix portrait of Alexander McAndrew"
+portrait_alt = "Halftone dot-matrix portrait of AlxXxlA"
 age_label = "Age"
 age_unit = "years"
 lang_switch = "中文"
