@@ -5,9 +5,9 @@ Personal homepage built as a **single monorepo** that combines a Zola static sit
 ```
 AlexHomePage/
 ├── site/                    # Page layer: Zola static site (Markdown + Tera)
-│   ├── config.toml          # Site metadata, social links, rotating taglines
-│   ├── content/             # experience/, projects/, writing/
-│   ├── data/portrait.toml   # Generated 80x96 halftone byte stream
+│   ├── config.toml          # Site metadata, zh/en translations, birthday, social links
+│   ├── content/             # zh-CN default + .en.md English translations
+│   ├── data/                # portrait.toml (120x144), taglines.toml, taglines.en.toml
 │   ├── templates/           # base, index, section, page, 404 (Tera)
 │   ├── static/              # Native CSS, vanilla JS, portrait & brand assets
 │   └── public/              # Build output (gitignored; bound as Workers Assets)
@@ -15,7 +15,7 @@ AlexHomePage/
 │   ├── Cargo.toml
 │   └── src/lib.rs           # /api/* routes backed by KV
 ├── scripts/
-│   └── encode_portrait.py   # JPEG -> 80x96 grayscale -> Zola TOML
+│   └── encode_portrait.py   # JPEG -> 120x144 grayscale -> Zola TOML
 ├── .github/workflows/
 │   └── ci-deploy.yml        # Quality gates + Cloudflare deployment
 ├── wrangler.toml            # Assets + KV bindings, single Worker entry
