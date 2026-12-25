@@ -62,7 +62,7 @@
   /* nav show on scroll */
   (function(){var nav=document.getElementById('nav');function s(){nav.classList.toggle('show',window.scrollY>window.innerHeight*0.55);}s();addEventListener('scroll',s,{passive:true});})();
 
-  /* reveal on scroll: rasterize text and logos into color dots that fly in from above and assemble the block */
+  /* reveal on scroll: rasterize text and logos into color dots that fly in from above and assemble the block — replays each time the block scrolls back into view */
   (function(){
     var els=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
     var REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -119,13 +119,22 @@
       return [];
     }
 
-    var active=[], raf=null;
+    var active=[], raf=null, states=new WeakMap();
+    function cancel(el){
+      states.set(el,'idle');
+      el.classList.remove('in');
+      for(var i=active.length-1;i>=0;i--)if(active[i].el===el)active.splice(i,1);
+      if(!active.length&&!raf)fctx.clearRect(0,0,innerWidth,innerHeight);
+    }
     function start(el){
-      if(el.dataset.fx==='1')return; el.dataset.fx='1';
+      var st=states.get(el);
+      if(st==='playing'||st==='shown')return;
       var r=el.getBoundingClientRect();
-      if(r.bottom<0||r.top>innerHeight){el.classList.add('in');return;}
+      if(r.bottom<0||r.top>innerHeight)return;
+      el.classList.remove('in');
       var pts=sample(el,r);
-      if(!pts.length){el.classList.add('in');return;}
+      if(!pts.length){el.classList.add('in');states.set(el,'shown');return;}
+      states.set(el,'playing');
       var h=Math.max(1,r.height), w=Math.max(1,r.width), objs=[];
       for(var i=0;i<pts.length;i++){
         var p=pts[i];
@@ -151,7 +160,7 @@
           var y=oy+p.ly+p.sy*(1-e);
           batch.put(x,y,p.trad*(0.45+0.55*e),Math.min(1,e*1.5)*fade,p.cr,p.cg,p.cb);
         }
-        if(el>=560&&!A.faded){A.faded=true;A.el.classList.add('in');}
+        if(el>=560&&!A.faded){A.faded=true;A.el.classList.add('in');states.set(A.el,'shown');}
         if(el>=820)active.splice(i,1);
       }
       batch.flush(fctx);
@@ -159,7 +168,10 @@
     }
     function kick(){if(!raf&&active.length)raf=requestAnimationFrame(draw);}
     if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start(e.target);io.unobserve(e.target);}});},{threshold:0.06,rootMargin:'0px 0px -30px 0px'});
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.intersectionRatio>=0.06)start(e.target);
+        else if(e.intersectionRatio===0)cancel(e.target);
+      });},{threshold:[0,0.06]});
       els.forEach(function(e){io.observe(e);});
     } else els.forEach(function(e){e.classList.add('in');});
   })();
@@ -324,22 +336,32 @@
     }
 
     // one loop drives the edge drift and the ripples; it idles when the portrait is off screen
-    var introOn=false, visible=true, raf=null, ampStart=null;
+    var introOn=false, visible=true, raf=null, ampStart=null, intro=null;
     function ampNow(){if(REDUCED||ampStart==null)return 0; var k=Math.min(1,(performance.now()-ampStart)/1400); return k*k*(3-2*k);}
     function tick(){raf=null; frame(ampNow()); kick();}
     function kick(){if(raf||introOn)return; if((!REDUCED&&visible)||mouse.active||scrollRipples.length)raf=requestAnimationFrame(tick);}
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting; kick();}).observe(canvas);
 
     // intro: every dot starts in a swirling 3D orb at the center, then spirals out to its spot in the face
     function runIntro(){
       var CX=W/2, CY=H*0.46, R=W*0.2, maxD=Math.sqrt(W*W+H*H)/2, targets=[];
       dots.forEach(function(p){targets.push({tx:p.x,ty:p.y,trad:p.r,ta:p.a,cr:p.cr,cg:p.cg,cb:p.cb});});
       motes.forEach(function(m){targets.push({tx:m.x,ty:m.y,trad:m.r,ta:m.a,cr:m.cr,cg:m.cg,cb:m.cb});});
-      introOn=true;
-      runOrbIntro(canvas,ctx,batch,orbPoints(targets,CX,CY,R,maxD,1),
+      introOn=true; mouse.active=false; scrollRipples=[];
+      intro=runOrbIntro(canvas,ctx,batch,orbPoints(targets,CX,CY,R,maxD,1),
         {CX:CX,CY:CY,R:R,F:W*1.1,TILT:0.38,HOLD:1500,FLY:1050},
-        function(){introOn=false; ampStart=performance.now(); frame(0); kick();});
+        function(){introOn=false; intro=null; ampStart=performance.now(); frame(0); kick();});
     }
+    function stopIntro(){
+      if(intro){intro.stop();intro=null;}
+      introOn=false; mouse.active=false; scrollRipples=[];
+      ctx.clearRect(0,0,W,H);
+    }
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){
+      visible=es[0].isIntersecting;
+      if(visible&&!REDUCED&&!introOn)runIntro();
+      else if(!visible&&introOn)stopIntro();
+      kick();
+    },{threshold:0.02}).observe(canvas);
     if(REDUCED)frame(0); else runIntro();
 
     function relpos(e){var b=canvas.getBoundingClientRect();mouse.x=(e.clientX-b.left)/b.width*W;mouse.y=(e.clientY-b.top)/b.height*H;}
@@ -406,7 +428,7 @@
       if(!dots.length)return;
       canvas.parentElement.classList.add('has-halftone');
 
-      var mouse={x:0,y:0,active:false}, t0=performance.now(), raf=null, introOn=false, started=false;
+      var mouse={x:0,y:0,active:false}, t0=performance.now(), raf=null, introOn=false, started=false, intro=null;
       var HR=W*0.36, CX=W/2, CY=H/2;
       function rippleK(x,y,now){
         var dx=x-mouse.x, dy=y-mouse.y, dd=Math.sqrt(dx*dx+dy*dy);
@@ -433,17 +455,24 @@
         mouse.active=true; kick();
       }
       function startIntro(){
-        if(started)return; started=true;
+        if(introOn)return; started=true;
         if(REDUCED){draw(performance.now());return;}
+        ctx.clearRect(0,0,W,H); mouse.active=false;
         introOn=true;
-        runOrbIntro(canvas,ctx,batch,orbPoints(targets,CX,CY,W*0.14,Math.sqrt(W*W+H*H)/2,0.4),
+        intro=runOrbIntro(canvas,ctx,batch,orbPoints(targets,CX,CY,W*0.14,Math.sqrt(W*W+H*H)/2,0.4),
           {CX:CX,CY:CY,R:W*0.14,F:W*0.9,TILT:0.35,HOLD:500,FLY:650},
-          function(){introOn=false; draw(performance.now());});
+          function(){introOn=false; intro=null; draw(performance.now());});
+      }
+      function stopIntro(){
+        if(intro){intro.stop();intro=null;}
+        introOn=false; mouse.active=false; started=false;
+        ctx.clearRect(0,0,W,H);
       }
       if('IntersectionObserver' in window){
-        new IntersectionObserver(function(es){
-          if(es[0].isIntersecting){startIntro();}
-        },{threshold:0.25}).observe(canvas);
+        new IntersectionObserver(function(es){es.forEach(function(e){
+          if(e.intersectionRatio>=0.25)startIntro();
+          else if(e.intersectionRatio===0)stopIntro();
+        });},{threshold:[0,0.25]}).observe(canvas);
       } else startIntro();
       if(HAS_MOUSE){
         var thumb=canvas.parentElement;
