@@ -3,6 +3,7 @@
   (function(){
     var taglines=(window.__SITE__ && window.__SITE__.taglines) || [];
     var el=document.getElementById('tagline'), idx=0;
+    if(!el||!taglines.length)return;
     function splitText(s){
       if(/[㐀-鿿]/.test(s)){
         var a=[]; for(var i=0;i<s.length;i++){var ch=s[i]; if(ch!==' '&&ch!=='　')a.push({w:ch,d:45});}
@@ -35,6 +36,7 @@
   /* name: shake on hover (css), explode on click */
   (function(){
     var name=document.getElementById('name');
+    if(!name)return;
     name.addEventListener('click',function(){
       if(name.classList.contains('boom'))return;
       var text=name.getAttribute('data-name');
@@ -56,11 +58,20 @@
   (function(){
     var bd=window.__SITE__.birthday.split('-').map(Number);
     var birth=new Date(bd[0],bd[1]-1,bd[2],0,0,0).getTime(), msY=365.2425*24*3600*1000, out=document.getElementById('ageNum');
+    if(!out)return;
     (function tick(){out.textContent=((Date.now()-birth)/msY).toFixed(9);requestAnimationFrame(tick);})();
   })();
 
-  /* nav show on scroll */
-  (function(){var nav=document.getElementById('nav');function s(){nav.classList.toggle('show',window.scrollY>window.innerHeight*0.55);}s();addEventListener('scroll',s,{passive:true});})();
+  /* nav show on scroll — homepage reveals after hero, secondary pages right away */
+  (function(){var nav=document.getElementById('nav');var th=document.querySelector('.hero')?function(){return window.innerHeight*0.55;}:function(){return 180;};function s(){nav.classList.toggle('show',window.scrollY>th());}s();addEventListener('scroll',s,{passive:true});})();
+
+  /* dark hero nav theme on project detail pages */
+  (function(){
+    var nav=document.getElementById('nav'),hero=document.getElementById('caseHero');
+    if(!nav||!hero)return;
+    function s(){nav.classList.toggle('on-dark',window.scrollY<hero.getBoundingClientRect().bottom-60);}
+    s();addEventListener('scroll',s,{passive:true});addEventListener('resize',s);
+  })();
 
   /* reveal on scroll: rasterize text and logos into color dots that fly in from above and assemble the block — replays each time the block scrolls back into view */
   (function(){
@@ -106,10 +117,13 @@
         var imgs=el.querySelectorAll('img');
         for(var m=0;m<imgs.length;m++){
           var im=imgs[m]; if(im.closest('.thumb')||!im.complete||!im.naturalWidth)continue;
+          try{if(new URL(im.currentSrc||im.src,location.href).origin!==location.origin)continue;}catch(e){continue;}
           var ir=im.getBoundingClientRect();
           try{ctx.drawImage(im,ir.left-r.left,ir.top-r.top,ir.width,ir.height);}catch(e){}
         }
-        var data=ctx.getImageData(0,0,w,h).data, pts=[];
+        var data;
+        try{data=ctx.getImageData(0,0,w,h).data;}catch(e){return [];}
+        var pts=[];
         for(var y=0;y<h;y+=step)for(var x=0;x<w;x+=step){
           var k=(y*w+x)*4, a=data[k+3]; if(a<70)continue;
           pts.push({lx:x,ly:y,cr:data[k],cg:data[k+1],cb:data[k+2],trad:0.62+step*0.16+(a/255)*0.28});
@@ -481,5 +495,24 @@
         thumb.addEventListener('mouseleave',hoverOff);
       }
     });
+  })();
+
+  /* project detail: scroll-progress timeline measured between first and last dot centers */
+  (function(){
+    var tl=document.getElementById('caseTimeline'); if(!tl)return;
+    var steps=Array.prototype.slice.call(tl.querySelectorAll('.tl-step'));
+    if(!steps.length)return;
+    var REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches, raf=null;
+    function center(el){return el.getBoundingClientRect().top+window.scrollY;}
+    function update(){
+      raf=null;
+      var a=center(steps[0].querySelector('.tl-dot')), b=center(steps[steps.length-1].querySelector('.tl-dot'));
+      var anchor=window.scrollY+innerHeight*0.45;
+      var p=b>a?Math.min(1,Math.max(0,(anchor-a)/(b-a))):1;
+      tl.style.setProperty('--tl-progress',REDUCED?'1':p.toFixed(4));
+      for(var i=0;i<steps.length;i++)steps[i].classList.toggle('active',anchor>=center(steps[i].querySelector('.tl-dot'))-4);
+    }
+    function kick(){if(!raf)raf=requestAnimationFrame(update);}
+    update();addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
   })();
 
