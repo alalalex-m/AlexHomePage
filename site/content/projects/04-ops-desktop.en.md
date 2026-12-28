@@ -35,7 +35,6 @@ scope = "R&D IT Operations · 0-to-1 platform"
 layer = "Unified ops workbench + SRE Agent"
 systems = "KPI dashboards · high-risk change approval & audit · cross-AC DR"
 governance = "High-risk change approval and auditing"
-delivery = "Architecture design, full-stack development, and production delivery"
 
 [[extra.capabilities]]
 code = "01"

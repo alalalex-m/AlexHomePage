@@ -35,7 +35,6 @@ scope = "研发 IT 运维 · 0-to-1 平台建设"
 layer = "统一运维工作台 + SRE Agent"
 systems = "KPI 看板 · 高危变更审批与审计 · 跨 AC 容灾管理"
 governance = "高危变更审批与审计"
-delivery = "架构设计、全栈开发与生产交付"
 
 [[extra.capabilities]]
 code = "01"

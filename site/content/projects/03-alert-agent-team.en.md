@@ -49,7 +49,6 @@ code = "02"
 title = "Correlation & Noise Reduction"
 summary = "Multi-source metrics + alert topology reasoning"
 action = "Correlate multi-source metrics and alert topology to reduce noise"
-outcome = "Average weekly alerts cut from 8,000+ to under 800 (90%+ noise reduction)"
 
 [[extra.capabilities]]
 code = "03"
