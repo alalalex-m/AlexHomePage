@@ -41,7 +41,7 @@
           <text class="tn" x="104" y="218" text-anchor="middle">{{ d.agent }}</text>
           <!-- governance column -->
           <rect class="tc" x="232" y="44" width="220" height="292"/>
-          <text class="th" x="248" y="68">{{ trans(key="case_governance") }}</text>
+          <text class="th" x="248" y="68">{{ page.extra.gov_title | default(value=trans(key="case_governance")) }}</text>
           <rect class="tg-row" x="248" y="84" width="188" height="52"/><text class="tl" x="262" y="115">{{ d.gate_1 }}</text>
           <rect class="tg-row" x="248" y="148" width="188" height="52"/><text class="tl" x="262" y="179">{{ d.gate_2 }}</text>
           <rect class="tg-row" x="248" y="212" width="188" height="52"/><text class="tl" x="262" y="243">{{ d.gate_3 }}</text>
@@ -67,7 +67,7 @@
         </svg>
         <div class="trace-list">
           <div class="tl-group"><span class="tl-label">{{ d.agent }}</span><span class="tl-val">{{ d.bus }}</span></div>
-          <div class="tl-group"><span class="tl-label">{{ trans(key="case_governance") }}</span><span class="tl-val">{{ d.gate_1 }} · {{ d.gate_2 }} · {{ d.gate_3 }} · {{ d.gate_4 }}</span></div>
+          <div class="tl-group"><span class="tl-label">{{ page.extra.gov_title | default(value=trans(key="case_governance")) }}</span><span class="tl-val">{{ d.gate_1 }} · {{ d.gate_2 }} · {{ d.gate_3 }} · {{ d.gate_4 }}</span></div>
           <div class="tl-group"><span class="tl-label">{{ trans(key="case_integrations") }}</span><span class="tl-val">{{ d.targets | join(sep=" · ") }}</span></div>
           <div class="tl-group"><span class="tl-label">OBSERVABILITY</span><span class="tl-val">{{ d.trace }}</span></div>
         </div>
@@ -124,7 +124,7 @@
   <!-- GOVERNANCE: the four controls and stated outcome -->
   <section class="case-chapter case-governance">
     <div class="case-inner">
-      <div class="chapter-head reveal"><span class="chapter-num">03</span><h2>{{ trans(key="case_governance") }}</h2></div>
+      <div class="chapter-head reveal"><span class="chapter-num">03</span><h2>{{ page.extra.gov_title | default(value=trans(key="case_governance")) }}</h2></div>
       {% set d = page.extra.diagram %}
       <div class="gov-grid reveal">
         <div><span class="gov-num">01</span><p>{{ d.gate_1 }}</p></div>
@@ -158,6 +158,7 @@
   <section class="case-end">
     <div class="case-inner case-end-inner">
       <a href="{% if lang == 'en' %}/en/#projects{% else %}/#projects{% endif %}">{{ trans(key="case_back_projects") }}</a>
+      {% if page.extra.github %}<a href="{{ page.extra.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
       <a href="{% if lang == 'en' %}/en/{% else %}/{% endif %}">{{ trans(key="back_home") }}</a>
     </div>
   </section>
