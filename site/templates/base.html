@@ -54,8 +54,6 @@
     <div class="links">
       <a href="{{ home_url }}#experience">{{ trans(key="nav_experience") }}</a>
       <a href="{{ home_url }}#projects">{{ trans(key="nav_projects") }}</a>
-      <a href="{{ home_url }}#skills">{{ trans(key="nav_skills") }}</a>
-      <a href="{{ home_url }}#education">{{ trans(key="nav_education") }}</a>
       {% if writing_nav.pages %}<a href="{{ home_url }}#writing">{{ trans(key="nav_writing") }}</a>{% endif %}
       <a class="lang-switch" href="{{ switch_url }}" hreflang="{% if lang == 'en' %}zh-CN{% else %}en{% endif %}" aria-label="{{ trans(key='lang_switch_aria') }}">{{ trans(key="lang_switch") }}</a>
     </div>
