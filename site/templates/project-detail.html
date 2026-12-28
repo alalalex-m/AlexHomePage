@@ -4,52 +4,79 @@
 
 {% block content %}
 <main class="case-page">
-  <article class="case-inner">
-    <a class="case-back" href="{% if lang == 'en' %}/en/#projects{% else %}/#projects{% endif %}">{{ trans(key="case_back_projects") }}</a>
+  <header class="case-hero">
+    <div class="case-inner">
+      <div class="case-topline">
+        <a class="case-back" href="{% if lang == 'en' %}/en/#projects{% else %}/#projects{% endif %}">{{ trans(key="case_back_projects") }}</a>
+        <span class="case-dates">{{ page.extra.dates }}</span>
+      </div>
+      <div class="case-hero-grid">
+        <div class="case-hero-copy">
+          <h1>{% if page.extra.title_main %}{{ page.extra.title_main }}{% else %}{{ page.title }}{% endif %}</h1>
+          {% if page.extra.title_note %}<p class="case-sub">{{ page.extra.title_note }}</p>{% endif %}
+          <p class="case-lead">{{ page.extra.boundary | default(value=page.summary) }}</p>
+          {% if page.extra.private %}<p class="case-private">{{ trans(key="private_project") }}</p>{% endif %}
+        </div>
+        {% if page.extra.emoji %}
+        <div class="case-visual">
+          <div class="thumb case-thumb" style="background:linear-gradient(135deg,{{ page.extra.gradient }});">
+            <img class="emoji" src="{{ get_url(path=page.extra.emoji) }}" alt="" {% if page.extra.emoji_width %}width="{{ page.extra.emoji_width }}" height="{{ page.extra.emoji_width }}"{% endif %}/>
+            <canvas class="proj-halftone" data-project="{{ page.extra.emoji }}" width="320" height="200" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </header>
 
-    <h1>{% if page.extra.title_main %}{{ page.extra.title_main }}{% if page.extra.title_note %}<span class="title-note">{{ page.extra.title_note }}</span>{% endif %}{% else %}{{ page.title }}{% endif %}</h1>
-    <p class="case-lead">{{ page.extra.boundary | default(value=page.summary) }}</p>
-    <p class="case-meta">{{ page.extra.dates }}{% if page.extra.private %} · {{ trans(key="private_project") }}{% endif %}</p>
+  {% if page.extra.facts %}
+  {% set f = page.extra.facts %}
+  <section class="case-facts-band">
+    <div class="case-inner case-facts-grid">
+      <div><span class="case-fact-label">{{ trans(key="case_scope_label") }}</span><span class="case-fact-val">{{ f.scope }}</span></div>
+      <div><span class="case-fact-label">{{ trans(key="case_layer_label") }}</span><span class="case-fact-val">{{ f.layer }}</span></div>
+      <div><span class="case-fact-label">{{ trans(key="case_systems_label") }}</span><span class="case-fact-val">{{ f.systems }}</span></div>
+      {% if f.delivery %}<div><span class="case-fact-label">{{ trans(key="case_delivery_label") }}</span><span class="case-fact-val">{{ f.delivery }}</span></div>{% endif %}
+    </div>
+  </section>
+  {% endif %}
 
-    <section class="case-section">
-      <h2>{{ trans(key="case_points") }}</h2>
+  <section class="case-chapter">
+    <div class="case-inner">
+      <h2 class="case-h2">{{ trans(key="case_points") }}</h2>
       <div class="case-prose">{{ page.content | safe }}</div>
-    </section>
+    </div>
+  </section>
 
-    {% if page.extra.facts %}
-    {% set f = page.extra.facts %}
-    <section class="case-section">
-      <h2>{{ trans(key="case_overview") }}</h2>
-      <dl class="case-facts">
-        <div><dt>{{ trans(key="case_scope_label") }}</dt><dd>{{ f.scope }}</dd></div>
-        <div><dt>{{ trans(key="case_layer_label") }}</dt><dd>{{ f.layer }}</dd></div>
-        <div><dt>{{ trans(key="case_systems_label") }}</dt><dd>{{ f.systems }}</dd></div>
-        {% if f.delivery %}<div><dt>{{ trans(key="case_delivery_label") }}</dt><dd>{{ f.delivery }}</dd></div>{% endif %}
-      </dl>
-    </section>
-    {% endif %}
+  {% if page.extra.diagram %}
+  {% set d = page.extra.diagram %}
+  <section class="case-chapter case-chapter-alt">
+    <div class="case-inner case-two-col">
+      <div>
+        <h2 class="case-h2">{{ page.extra.gov_title | default(value=trans(key="case_governance")) }}</h2>
+        <ul class="case-list">
+          <li>{{ d.gate_1 }}</li>
+          <li>{{ d.gate_2 }}</li>
+          <li>{{ d.gate_3 }}</li>
+          <li>{{ d.gate_4 }}</li>
+        </ul>
+      </div>
+      <div class="case-side">
+        <p class="case-side-label">{{ trans(key="case_observability") }}</p>
+        <p class="case-side-main">{{ d.trace }}</p>
+        {% if page.extra.capabilities[1].outcome %}<p class="case-side-main">{{ page.extra.capabilities[1].outcome }}</p>{% endif %}
+        {% if page.extra.context_note %}<p class="case-disclaimer">{{ page.extra.context_note }}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
 
-    {% if page.extra.diagram %}
-    {% set d = page.extra.diagram %}
-    <section class="case-section">
-      <h2>{{ page.extra.gov_title | default(value=trans(key="case_governance")) }}</h2>
-      <ul class="case-list">
-        <li>{{ d.gate_1 }}</li>
-        <li>{{ d.gate_2 }}</li>
-        <li>{{ d.gate_3 }}</li>
-        <li>{{ d.gate_4 }}</li>
-      </ul>
-      <p class="case-note">{{ d.trace }}</p>
-      {% if page.extra.capabilities[1].outcome %}<p class="case-note">{{ page.extra.capabilities[1].outcome }}</p>{% endif %}
-      {% if page.extra.context_note %}<p class="case-disclaimer">{{ page.extra.context_note }}</p>{% endif %}
-    </section>
-    {% endif %}
-
-    <footer class="case-foot">
+  <footer class="case-end">
+    <div class="case-inner case-end-inner">
       <a href="{% if lang == 'en' %}/en/#projects{% else %}/#projects{% endif %}">{{ trans(key="case_back_projects") }}</a>
       {% if page.extra.github %}<a href="{{ page.extra.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
       <a href="{% if lang == 'en' %}/en/{% else %}/{% endif %}">{{ trans(key="back_home") }}</a>
-    </footer>
-  </article>
+    </div>
+  </footer>
 </main>
 {% endblock content %}

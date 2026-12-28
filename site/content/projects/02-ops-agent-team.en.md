@@ -77,6 +77,6 @@ title = "Closed Loop & Audit"
 body = "Integrate internal ticketing and change systems to automate ~80% of repetitive workflows with full auditability, cutting team manual effort by ~70%."
 +++
 
-- Designed multi-agent workflows aligned with operations SOPs, covering intent recognition, ticket compliance review, form auto-completion, routine task execution, and audit archiving, integrated with internal ticketing and change management systems.
-- Implemented dual validation using a deterministic rule engine and LLM Guardrails to remediate delayed ticket submission, incomplete change descriptions, and fragmented operational records.
-- Automated ~80% of repetitive, low-efficiency workflows with closed-loop execution and full auditability, reducing team manual effort by ~70%.
+- **SOP workflow orchestration** Designed multi-agent workflows aligned with operations SOPs, covering intent recognition, ticket compliance review, form auto-completion, routine task execution, and audit archiving, integrated with internal ticketing and change management systems.
+- **Dual validation and issue governance** Implemented dual validation using a deterministic rule engine and LLM Guardrails to remediate delayed ticket submission, incomplete change descriptions, and fragmented operational records.
+- **Automation and impact** Automated ~80% of repetitive, low-efficiency workflows with closed-loop execution and full auditability, reducing team manual effort by ~70%.

@@ -58,6 +58,7 @@ case_layer_label = "接入层"
 case_systems_label = "对接系统"
 case_delivery_label = "工程交付"
 case_governance = "关键约束"
+case_observability = "观测与效果"
 
 [languages.en]
 title = "AlxXxlA · 6God"
@@ -103,3 +104,4 @@ case_layer_label = "Layer"
 case_systems_label = "Systems"
 case_delivery_label = "Delivery"
 case_governance = "Key constraints"
+case_observability = "Signals & outcome"

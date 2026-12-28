@@ -74,6 +74,6 @@ title = "Root Cause & Optimization"
 body = "Identify and remediate 12 architectural alert storms within two months, generating 3–7 optimization recommendations per month with 100% SLA compliance."
 +++
 
-- Designed and delivered an AIOps Agent Team for Huawei's Hedis monitoring and alerting platform, covering monitoring policy configuration, automated notification, alert correlation analysis, noise reduction, and root cause localization.
-- Leveraged multi-source metrics and alert topology correlation reasoning to reduce average weekly alerts from 8,000+ to under 800 (90%+ noise reduction); identified and remediated 12 architectural alert storms within two months of launch.
-- Generated 3–7 architectural optimization recommendations per month to drive reliability improvements, maintaining a 100% SLA compliance rate since launch.
+- **Policy configuration and notification** Designed and delivered an AIOps Agent Team for Huawei's Hedis monitoring and alerting platform, covering monitoring policy configuration, automated notification, alert correlation analysis, noise reduction, and root cause localization.
+- **Correlation and noise reduction** Leveraged multi-source metrics and alert topology correlation reasoning to reduce average weekly alerts from 8,000+ to under 800 (90%+ noise reduction); identified and remediated 12 architectural alert storms within two months of launch.
+- **Root cause and reliability** Generated 3–7 architectural optimization recommendations per month to drive reliability improvements, maintaining a 100% SLA compliance rate since launch.

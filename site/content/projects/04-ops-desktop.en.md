@@ -67,5 +67,5 @@ title = "SRE Agent & Production Delivery"
 body = "Integrate the SRE Agent for alert context injection, AI-assisted troubleshooting, and closed-loop remediation, and deliver to production."
 +++
 
-- Led the 0-to-1 architectural design, full-stack development, and production delivery of the R&D IT Operations Desktop Platform, establishing a unified operations workbench.
-- Integrated operational KPI dashboards, high-risk change approval and auditing, cross-AC disaster recovery management, and an SRE Agent enabling alert context injection, AI-assisted troubleshooting, and closed-loop remediation.
+- **0-to-1 architecture and delivery** Led the 0-to-1 architectural design, full-stack development, and production delivery of the R&D IT Operations Desktop Platform, establishing a unified operations workbench.
+- **Operations governance and SRE Agent** Integrated operational KPI dashboards, high-risk change approval and auditing, cross-AC disaster recovery management, and an SRE Agent enabling alert context injection, AI-assisted troubleshooting, and closed-loop remediation.
