@@ -62,16 +62,8 @@
     (function tick(){out.textContent=((Date.now()-birth)/msY).toFixed(9);requestAnimationFrame(tick);})();
   })();
 
-  /* nav show on scroll — homepage reveals after hero, secondary pages right away */
+  /* nav show on scroll — homepage reveals after hero, secondary pages after a short scroll */
   (function(){var nav=document.getElementById('nav');var th=document.querySelector('.hero')?function(){return window.innerHeight*0.55;}:function(){return 180;};function s(){nav.classList.toggle('show',window.scrollY>th());}s();addEventListener('scroll',s,{passive:true});})();
-
-  /* dark hero nav theme on project detail pages */
-  (function(){
-    var nav=document.getElementById('nav'),hero=document.getElementById('caseHero');
-    if(!nav||!hero)return;
-    function s(){nav.classList.toggle('on-dark',window.scrollY<hero.getBoundingClientRect().bottom-60);}
-    s();addEventListener('scroll',s,{passive:true});addEventListener('resize',s);
-  })();
 
   /* reveal on scroll: rasterize text and logos into color dots that fly in from above and assemble the block — replays each time the block scrolls back into view */
   (function(){

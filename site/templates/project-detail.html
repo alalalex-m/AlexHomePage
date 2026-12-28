@@ -62,14 +62,14 @@
           </g>
           <!-- observability rail -->
           <rect class="tc" x="28" y="356" width="704" height="40"/>
-          <text class="th" x="44" y="381">OBSERVABILITY</text>
+          <text class="th" x="44" y="381">{{ trans(key="case_observability") }}</text>
           <text class="tl" x="176" y="381">{{ d.trace }}</text>
         </svg>
         <div class="trace-list">
           <div class="tl-group"><span class="tl-label">{{ d.agent }}</span><span class="tl-val">{{ d.bus }}</span></div>
           <div class="tl-group"><span class="tl-label">{{ page.extra.gov_title | default(value=trans(key="case_governance")) }}</span><span class="tl-val">{{ d.gate_1 }} · {{ d.gate_2 }} · {{ d.gate_3 }} · {{ d.gate_4 }}</span></div>
           <div class="tl-group"><span class="tl-label">{{ trans(key="case_integrations") }}</span><span class="tl-val">{{ d.targets | join(sep=" · ") }}</span></div>
-          <div class="tl-group"><span class="tl-label">OBSERVABILITY</span><span class="tl-val">{{ d.trace }}</span></div>
+          <div class="tl-group"><span class="tl-label">{{ trans(key="case_observability") }}</span><span class="tl-val">{{ d.trace }}</span></div>
         </div>
         <div class="trace-head trace-foot"><span>{{ trans(key="case_note") }}</span><span>{{ page.extra.context_note | default(value='') }}</span></div>
       </div>
