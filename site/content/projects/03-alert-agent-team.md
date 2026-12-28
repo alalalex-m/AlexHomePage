@@ -49,6 +49,7 @@ code = "02"
 title = "关联分析与降噪"
 summary = "多源指标 + 告警拓扑关联推理"
 action = "基于多源指标与告警拓扑进行关联推理与降噪"
+outcome = "周均告警量由 8,000+ 降至 800 以下（降噪 90%+）"
 
 [[extra.capabilities]]
 code = "03"

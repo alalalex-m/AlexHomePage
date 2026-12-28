@@ -35,6 +35,7 @@ scope = "研发 IT 运维 · SOP 驱动流程自动化"
 layer = "Multi-Agent 流程编排 + 双重校验"
 systems = "内部工单系统 · 变更管理系统 · 审计归档"
 governance = "确定性规则引擎 · LLM Guardrails · 全程留痕"
+delivery = "覆盖约 80% 重复性低效场景，累计节省团队约 70% 人力成本"
 
 [[extra.capabilities]]
 code = "01"

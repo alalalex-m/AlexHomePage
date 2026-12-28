@@ -26,7 +26,7 @@ gate_title = "ALERT GOVERNANCE"
 gate_1 = "Monitoring policy config"
 gate_2 = "Automated notification"
 gate_3 = "Correlation & noise reduction"
-gate_4 = "Root cause & architecture advice"
+gate_4 = "Root cause & advice"
 targets = ["Multi-source metrics", "Alert topology", "Hedis alerting platform", "Optimization advice"]
 trace = "Weekly alerts 8,000+ → under 800 · 90%+ noise reduction · 100% SLA"
 
@@ -49,6 +49,7 @@ code = "02"
 title = "Correlation & Noise Reduction"
 summary = "Multi-source metrics + alert topology reasoning"
 action = "Correlate multi-source metrics and alert topology to reduce noise"
+outcome = "Average weekly alerts cut from 8,000+ to under 800 (90%+ noise reduction)"
 
 [[extra.capabilities]]
 code = "03"

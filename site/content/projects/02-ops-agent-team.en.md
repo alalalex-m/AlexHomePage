@@ -35,6 +35,7 @@ scope = "R&D IT Operations · SOP-driven automation"
 layer = "Multi-Agent orchestration + dual validation"
 systems = "Internal ticketing · change management · audit archive"
 governance = "Deterministic rule engine · LLM Guardrails · full auditability"
+delivery = "~80% of repetitive workflows automated; ~70% reduction in team manual effort"
 
 [[extra.capabilities]]
 code = "01"
