@@ -10,7 +10,7 @@
     <div class="case-hero-grid">
       <div class="case-hero-copy">
         <div class="case-topline">
-          <a class="case-back" href="{% if lang == 'en' %}/en/projects/{% else %}/projects/{% endif %}">{{ trans(key="case_back_projects") }}</a>
+          <a class="case-back" href="{% if lang == 'en' %}/en/#projects{% else %}/#projects{% endif %}">{{ trans(key="case_back_projects") }}</a>
           <span class="case-code">{{ page.extra.code | default(value="CASE") }}</span>
         </div>
         <div class="case-kicker">{{ page.extra.category | default(value='') }}</div>
@@ -157,7 +157,7 @@
 
   <section class="case-end">
     <div class="case-inner case-end-inner">
-      <a href="{% if lang == 'en' %}/en/projects/{% else %}/projects/{% endif %}">{{ trans(key="case_back_projects") }}</a>
+      <a href="{% if lang == 'en' %}/en/#projects{% else %}/#projects{% endif %}">{{ trans(key="case_back_projects") }}</a>
       <a href="{% if lang == 'en' %}/en/{% else %}/{% endif %}">{{ trans(key="back_home") }}</a>
     </div>
   </section>

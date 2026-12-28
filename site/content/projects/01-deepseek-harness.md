@@ -11,6 +11,7 @@ emoji = "img/brand/emoji_brick.png"
 emoji_width = 100
 private = true
 code = "PRJ-01"
+detail_url = "/projects/01-deepseek-harness/"
 title_main = "内源版 DeepSeek Harness 工程框架"
 title_note = "（华为部门级内部开源）"
 category = "LLM Harness / Tool Calling · MCP"

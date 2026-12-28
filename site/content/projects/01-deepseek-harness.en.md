@@ -11,6 +11,7 @@ emoji = "img/brand/emoji_brick.png"
 emoji_width = 100
 private = true
 code = "PRJ-01"
+detail_url = "/en/projects/01-deepseek-harness/"
 category = "LLM Harness / Tool Calling · MCP"
 boundary = "Upstream, it carries long-horizon Agent execution; downstream, a unified Tool Calling / MCP layer connects code repositories, CI/CD, monitoring/logging, and ticketing. Permission isolation, credential redaction, budget circuit breakers, and HITL approval for high-risk changes define the execution boundary."
 context_note = "Based on work I personally contributed to this department-level inner-source effort; internal source and internal metrics are not public."
