@@ -30,13 +30,6 @@ gate_4 = "SRE Agent closed loop"
 targets = ["Alert context injection", "AI-assisted troubleshooting", "Change approval", "DR management"]
 trace = "0-to-1 architecture · full-stack development · production delivery"
 
-[extra.facts]
-scope = "R&D IT Operations · 0-to-1 platform"
-layer = "Unified ops workbench + SRE Agent"
-systems = "KPI dashboards · high-risk change approval & audit · cross-AC DR"
-governance = "High-risk change approval and auditing"
-delivery = "Architecture design, full-stack development, and production delivery"
-
 [[extra.capabilities]]
 code = "01"
 title = "0-to-1 Architecture & Full-Stack Delivery"
@@ -51,22 +44,4 @@ summary = "KPI dashboards, change approval, cross-AC DR, and Agent loop"
 action = "Integrate KPI dashboards, high-risk change approval and auditing, cross-AC DR management, and SRE Agent"
 controls = ["High-risk change approval & audit", "Cross-AC disaster recovery"]
 outcome = "Alert context injection, AI-assisted troubleshooting, and closed-loop remediation"
-
-[[extra.steps]]
-code = "01"
-title = "Architecture & Workbench"
-body = "Lead 0-to-1 architecture design and full-stack development of the R&D IT Operations Desktop Platform, establishing a unified workbench."
-
-[[extra.steps]]
-code = "02"
-title = "Ops Governance Integration"
-body = "Integrate operational KPI dashboards, high-risk change approval and auditing, and cross-AC disaster recovery management."
-
-[[extra.steps]]
-code = "03"
-title = "SRE Agent & Production Delivery"
-body = "Integrate the SRE Agent for alert context injection, AI-assisted troubleshooting, and closed-loop remediation, and deliver to production."
 +++
-
-- **0-to-1 architecture and delivery** Led the 0-to-1 architectural design, full-stack development, and production delivery of the R&D IT Operations Desktop Platform, establishing a unified operations workbench.
-- **Operations governance and SRE Agent** Integrated operational KPI dashboards, high-risk change approval and auditing, cross-AC disaster recovery management, and an SRE Agent enabling alert context injection, AI-assisted troubleshooting, and closed-loop remediation.

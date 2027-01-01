@@ -30,13 +30,6 @@ gate_4 = "SRE Agent 处置闭环"
 targets = ["告警上下文注入", "AI 辅助排障", "变更审批审计", "容灾管理"]
 trace = "0-to-1 架构设计 · 全栈开发 · 生产交付"
 
-[extra.facts]
-scope = "研发 IT 运维 · 0-to-1 平台建设"
-layer = "统一运维工作台 + SRE Agent"
-systems = "KPI 看板 · 高危变更审批与审计 · 跨 AC 容灾管理"
-governance = "高危变更审批与审计"
-delivery = "架构设计、全栈开发与生产交付"
-
 [[extra.capabilities]]
 code = "01"
 title = "0-to-1 架构与全栈交付"
@@ -51,22 +44,4 @@ summary = "KPI 看板、高危变更、跨 AC 容灾与 Agent 闭环"
 action = "集成运维 KPI 看板、高危变更审批与审计、跨 AC 容灾管理，并接入 SRE Agent"
 controls = ["高危变更审批与审计", "跨 AC 容灾管理"]
 outcome = "实现告警上下文注入、AI 辅助排障及处置闭环"
-
-[[extra.steps]]
-code = "01"
-title = "架构设计与工作台建设"
-body = "主导研发 IT 运维桌面平台从 0 到 1 的架构设计与全栈开发，建立统一运维工作台。"
-
-[[extra.steps]]
-code = "02"
-title = "运维治理能力集成"
-body = "集成运维 KPI 看板、高危变更审批与审计、跨 AC 容灾管理。"
-
-[[extra.steps]]
-code = "03"
-title = "SRE Agent 与生产交付"
-body = "接入 SRE Agent，实现告警上下文注入、AI 辅助排障及处置闭环，并完成生产交付。"
 +++
-
-- **0-to-1 架构与全栈交付** 主导研发 IT 运维桌面平台从 0 到 1 的架构设计、全栈开发与生产交付，建设统一运维工作台。
-- **运维治理与 SRE Agent 集成** 集成运维 KPI 看板、高危变更审批与审计、跨 AC 容灾管理，并接入 SRE Agent，实现告警上下文注入、AI 辅助排障及处置闭环。

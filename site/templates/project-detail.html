@@ -5,7 +5,7 @@
 {% block content %}
 <main class="case-page" id="caseTop">
 
-  <!-- SYSTEM BOUNDARY: prose plus the project's own tool / governance / integration trace -->
+  <!-- HERO: prose on the left, the project's own tool / governance / integration trace on the right -->
   <section class="case-hero" id="caseHero">
     <div class="case-hero-grid">
       <div class="case-hero-copy">
@@ -16,7 +16,11 @@
         <div class="case-category">{{ page.extra.category | default(value='') }}</div>
         <h1>{% if page.extra.title_main %}{{ page.extra.title_main }}{% if page.extra.title_note %}<span class="title-note">{{ page.extra.title_note }}</span>{% endif %}{% else %}{{ page.title }}{% endif %}</h1>
         <p class="case-boundary">{{ page.extra.boundary | default(value=page.summary) }}</p>
-        {% if page.extra.private %}<p class="case-private">{{ trans(key="private_project") }}</p>{% endif %}
+        {% if page.extra.context_note %}
+        <p class="case-note">{{ page.extra.context_note }}</p>
+        {% elif page.extra.private %}
+        <p class="case-private">{{ trans(key="private_project") }}</p>
+        {% endif %}
       </div>
 
       <div class="case-trace">
@@ -57,33 +61,17 @@
           <text class="th" x="44" y="381">{{ trans(key="case_observability") }}</text>
           <text class="tl" x="176" y="381">{{ d.trace }}</text>
         </svg>
+        <!-- mobile fallback: the same trace as rows (SVG is hidden below 640px) -->
         <div class="trace-list">
-          <div class="tl-group"><span class="tl-label">{{ d.agent }}</span><span class="tl-val">{{ d.bus }}</span></div>
           <div class="tl-group"><span class="tl-label">{{ page.extra.gov_title | default(value=trans(key="case_governance")) }}</span><span class="tl-val">{{ d.gate_1 }} · {{ d.gate_2 }} · {{ d.gate_3 }} · {{ d.gate_4 }}</span></div>
           <div class="tl-group"><span class="tl-label">{{ trans(key="case_integrations") }}</span><span class="tl-val">{{ d.targets | join(sep=" · ") }}</span></div>
           <div class="tl-group"><span class="tl-label">{{ trans(key="case_observability") }}</span><span class="tl-val">{{ d.trace }}</span></div>
         </div>
-        <div class="trace-head trace-foot"><span>{{ trans(key="case_note") }}</span><span>{{ page.extra.context_note | default(value='') }}</span></div>
       </div>
     </div>
   </section>
 
-  <!-- SPECIFICATION -->
-  <section class="case-chapter case-scope reveal">
-    <div class="case-inner">
-      <div class="chapter-head"><h2>{{ trans(key="case_scope") }}</h2></div>
-      <dl class="spec-grid">
-        {% set f = page.extra.facts %}
-        <div><dt>{{ trans(key="case_scope_label") }}</dt><dd>{{ f.scope }}</dd></div>
-        <div><dt>{{ trans(key="case_layer_label") }}</dt><dd>{{ f.layer }}</dd></div>
-        <div><dt>{{ trans(key="case_systems_label") }}</dt><dd>{{ f.systems }}</dd></div>
-        <div><dt>{{ trans(key="case_governance_label") }}</dt><dd>{{ f.governance }}</dd></div>
-        {% if f.delivery %}<div><dt>{{ trans(key="case_delivery_label") }}</dt><dd>{{ f.delivery }}</dd></div>{% endif %}
-      </dl>
-    </div>
-  </section>
-
-  <!-- CAPABILITIES: workflow / controls / approval / audit / exceptions / output -->
+  <!-- CAPABILITIES: the one chapter that carries detail -->
   <section class="case-chapter case-capabilities">
     <div class="case-inner">
       <div class="chapter-head reveal"><h2>{{ trans(key="case_capabilities") }}</h2></div>
@@ -91,6 +79,7 @@
         {% for cap in page.extra.capabilities %}
         <details class="cap-row"{% if loop.first %} open{% endif %}>
           <summary>
+            <span class="cap-code" aria-hidden="true">{{ cap.code }}</span>
             <span class="cap-title">{{ cap.title }}</span>
             <span class="cap-summary">{{ cap.summary }}</span>
             <span class="cap-toggle" aria-hidden="true"></span>
@@ -109,39 +98,6 @@
         </details>
         {% endfor %}
       </div>
-    </div>
-  </section>
-
-  <!-- GOVERNANCE -->
-  <section class="case-chapter case-governance">
-    <div class="case-inner">
-      <div class="chapter-head reveal"><h2>{{ page.extra.gov_title | default(value=trans(key="case_governance")) }}</h2></div>
-      {% set d = page.extra.diagram %}
-      <div class="gov-grid reveal">
-        <div><p>{{ d.gate_1 }}</p></div>
-        <div><p>{{ d.gate_2 }}</p></div>
-        <div><p>{{ d.gate_3 }}</p></div>
-        <div><p>{{ d.gate_4 }}</p></div>
-      </div>
-      {% if page.extra.capabilities[1].outcome %}
-      <p class="gov-outcome">{{ page.extra.capabilities[1].outcome }}</p>
-      {% endif %}
-    </div>
-  </section>
-
-  <!-- ENGINEERING LOOP -->
-  <section class="case-chapter case-pipeline">
-    <div class="case-inner">
-      <div class="chapter-head reveal"><h2>{{ trans(key="case_pipeline") }}</h2></div>
-      <ol class="case-timeline" id="caseTimeline">
-        {% for step in page.extra.steps %}
-        <li class="tl-step" id="step-{{ step.code }}">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <h3>{{ step.title }}</h3>
-          <p>{{ step.body }}</p>
-        </li>
-        {% endfor %}
-      </ol>
     </div>
   </section>
 

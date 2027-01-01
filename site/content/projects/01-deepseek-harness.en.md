@@ -27,13 +27,6 @@ gate_4 = "HITL approval for high-risk changes"
 targets = ["Code repos", "CI/CD", "Monitoring & logs", "Ticketing"]
 trace = "Trajectory Tracing · latency / token monitoring · automated regression evaluation"
 
-[extra.facts]
-scope = "Huawei Automotive BU · department-level inner-source"
-layer = "Unified Tool Calling / MCP layer"
-systems = "Code repos · CI/CD · monitoring/logging · ticketing"
-governance = "Permission isolation · credential redaction · budget breakers · HITL"
-delivery = "CLI / SDK · inner-source template docs"
-
 [[extra.capabilities]]
 code = "01"
 title = "Tool Calling & System Integration"
@@ -59,23 +52,4 @@ summary = "End-to-end Trajectory Tracing and automated regression evaluation"
 action = "Trajectory Tracing, latency/token monitoring, automated regression evaluation datasets"
 audit = "Trajectory Tracing, latency/token monitoring"
 output = "CLI / SDK tools and inner-source template documentation for teams to onboard and customize agents"
-
-[[extra.steps]]
-code = "01"
-title = "Integrate & validate"
-body = "Unified Tool Calling / MCP wraps four tool families, with input schema validation, structured error feedback, and retries."
-
-[[extra.steps]]
-code = "02"
-title = "Context & governance"
-body = "Hierarchical compaction and retrieval injection, plus permission isolation, credential redaction, budget breakers, and HITL approval."
-
-[[extra.steps]]
-code = "03"
-title = "Observe & evaluate"
-body = "Trajectory Tracing, latency/token monitoring, and regression datasets, accompanied by CLI / SDK and template docs."
 +++
-
-- **Tool Calling & System Integration:** Contributed to the department's inner-source DeepSeek Harness by designing a unified Tool Calling / MCP integration layer encapsulating code repositories, CI/CD, monitoring/logging, and ticketing tools; implemented input schema validation, structured error feedback, and retry mechanisms.
-- **Context & Safety Governance:** Delivered hierarchical context compaction, session trajectory persistence, and code/documentation retrieval injection; combined permission isolation, credential redaction, budget circuit breakers, and human-in-the-loop (HITL) approval for high-risk changes to improve stability and safety in long-horizon tasks.
-- **Evaluation & Engineering Delivery:** Built Trajectory Tracing, latency/token monitoring, and automated regression evaluation datasets; maintained CLI/SDK tools and inner-source template documentation to enable teams to onboard and customize agents.

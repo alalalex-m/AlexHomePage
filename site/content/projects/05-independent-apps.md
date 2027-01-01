@@ -30,13 +30,6 @@ gate_4 = "上线维护与音频可视化"
 targets = ["AI 语音平台", "商业微信小程序", "iOS 原生应用", "20+ 交付项目"]
 trace = "累计 38k+ 行有效代码 · 自 2020 年起持续交付"
 
-[extra.facts]
-scope = "个人独立开发 · 自 2020 年起 20+ 软件项目"
-layer = "桌面应用 / 微信小程序 / iOS 原生"
-systems = "Python · PyTorch · Redis · Express.js · PyQt6 · Swift"
-governance = "业务建模 · 前后端接口 · RBAC 权限状态管理 · 上线维护"
-delivery = "累计 38k+ 行有效代码，独立开发并上线维护"
-
 [[extra.capabilities]]
 code = "01"
 title = "AI 语音平台"
@@ -61,23 +54,4 @@ summary = "Apple Music 实时歌词、声乐音高可视化与效率工具"
 action = "开发 Apple Music 实时歌词、声乐训练音高可视化及效率工具"
 controls = ["Swift", "实时音频分析", "交互可视化"]
 output = "iOS 原生应用"
-
-[[extra.steps]]
-code = "01"
-title = "AI 语音平台"
-body = "独立开发 RVC 模型训练、音色转换与 Edge TTS 桌面应用（约 8k 行有效代码），使用 Python、PyTorch、Redis、Express.js、PyQt6 打通本地推理及 API 服务。"
-
-[[extra.steps]]
-code = "02"
-title = "商业微信小程序"
-body = "独立开发二手交易、健身房预约及自习室管理等应用，累计 30k+ 行有效代码，完成业务建模、前后端接口、权限状态管理与上线维护。"
-
-[[extra.steps]]
-code = "03"
-title = "iOS 原生应用"
-body = "使用 Swift 开发 Apple Music 实时歌词、声乐训练音高可视化及效率工具，涉及实时音频分析与交互可视化。"
 +++
-
-- **AI 语音平台** 独立开发 RVC 模型训练、音色转换与 Edge TTS 桌面应用（约 8k 行有效代码），打通本地推理及 API 服务，使用 Python、PyTorch、Redis、Express.js、PyQt6。
-- **商业微信小程序** 独立开发二手交易、健身房预约及自习室管理等应用（累计 30k+ 行有效代码），完成业务建模、前后端接口、权限状态管理与上线维护。
-- **iOS 原生应用** 开发 Apple Music 实时歌词、声乐训练音高可视化及效率工具，涉及 Swift、实时音频分析与交互可视化。

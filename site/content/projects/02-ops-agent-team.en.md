@@ -30,13 +30,6 @@ gate_4 = "Audit archiving"
 targets = ["Internal ticketing", "Change management", "Form auto-completion", "Routine execution"]
 trace = "Ticket compliance review · closed-loop execution · full audit trail"
 
-[extra.facts]
-scope = "R&D IT Operations · SOP-driven automation"
-layer = "Multi-Agent orchestration + dual validation"
-systems = "Internal ticketing · change management · audit archive"
-governance = "Deterministic rule engine · LLM Guardrails · full auditability"
-delivery = "~80% of repetitive workflows automated; ~70% reduction in team manual effort"
-
 [[extra.capabilities]]
 code = "01"
 title = "SOP Workflow Orchestration"
@@ -61,23 +54,4 @@ summary = "Connected to internal ticketing and change systems"
 action = "Execute routine tasks across internal ticketing and change management systems"
 audit = "Full auditability and archiving"
 output = "Closed-loop workflow automation"
-
-[[extra.steps]]
-code = "01"
-title = "SOP Alignment"
-body = "Design Multi-Agent workflows aligned with operations SOPs: intent recognition, ticket compliance review, form auto-completion, routine execution, and audit archiving."
-
-[[extra.steps]]
-code = "02"
-title = "Dual Validation"
-body = "Apply a deterministic rule engine and LLM Guardrails to remediate delayed ticket submission, incomplete change descriptions, and fragmented operational records."
-
-[[extra.steps]]
-code = "03"
-title = "Closed Loop & Audit"
-body = "Integrate internal ticketing and change systems to automate ~80% of repetitive workflows with full auditability, cutting team manual effort by ~70%."
 +++
-
-- **SOP workflow orchestration** Designed multi-agent workflows aligned with operations SOPs, covering intent recognition, ticket compliance review, form auto-completion, routine task execution, and audit archiving, integrated with internal ticketing and change management systems.
-- **Dual validation and issue governance** Implemented dual validation using a deterministic rule engine and LLM Guardrails to remediate delayed ticket submission, incomplete change descriptions, and fragmented operational records.
-- **Automation and impact** Automated ~80% of repetitive, low-efficiency workflows with closed-loop execution and full auditability, reducing team manual effort by ~70%.

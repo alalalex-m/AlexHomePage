@@ -489,22 +489,3 @@
     });
   })();
 
-  /* project detail: scroll-progress timeline measured between first and last dot centers */
-  (function(){
-    var tl=document.getElementById('caseTimeline'); if(!tl)return;
-    var steps=Array.prototype.slice.call(tl.querySelectorAll('.tl-step'));
-    if(!steps.length)return;
-    var REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches, raf=null;
-    function center(el){return el.getBoundingClientRect().top+window.scrollY;}
-    function update(){
-      raf=null;
-      var a=center(steps[0].querySelector('.tl-dot')), b=center(steps[steps.length-1].querySelector('.tl-dot'));
-      var anchor=window.scrollY+innerHeight*0.45;
-      var p=b>a?Math.min(1,Math.max(0,(anchor-a)/(b-a))):1;
-      tl.style.setProperty('--tl-progress',REDUCED?'1':p.toFixed(4));
-      for(var i=0;i<steps.length;i++)steps[i].classList.toggle('active',anchor>=center(steps[i].querySelector('.tl-dot'))-4);
-    }
-    function kick(){if(!raf)raf=requestAnimationFrame(update);}
-    update();addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
-  })();
-

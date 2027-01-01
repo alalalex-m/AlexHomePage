@@ -30,13 +30,6 @@ gate_4 = "Production maintenance & audio Viz"
 targets = ["AI voice platform", "WeChat mini programs", "Native iOS apps", "20+ shipped projects"]
 trace = "38k+ LOC total · shipping independently since 2020"
 
-[extra.facts]
-scope = "Independently developed · 20+ projects since 2020"
-layer = "Desktop apps / WeChat mini programs / native iOS"
-systems = "Python · PyTorch · Redis · Express.js · PyQt6 · Swift"
-governance = "Domain modeling · APIs · RBAC state management · production maintenance"
-delivery = "38k+ LOC, developed and maintained independently"
-
 [[extra.capabilities]]
 code = "01"
 title = "AI Voice Platform"
@@ -61,23 +54,4 @@ summary = "Apple Music live lyrics, vocal pitch visualization, and productivity 
 action = "Built Apple Music real-time lyrics, vocal training pitch visualization, and productivity tools"
 controls = ["Swift", "Real-time audio analysis", "Interactive visualization"]
 output = "Native iOS apps"
-
-[[extra.steps]]
-code = "01"
-title = "AI Voice Platform"
-body = "Independently built the RVC training, voice conversion, and Edge TTS desktop app (~8k LOC) with Python, PyTorch, Redis, Express.js, and PyQt6, connecting local inference and API services."
-
-[[extra.steps]]
-code = "02"
-title = "Commercial Mini Programs"
-body = "Independently developed secondhand trading, gym booking, and study room management mini programs (30k+ cumulative LOC), handling domain modeling, APIs, RBAC state management, and production maintenance."
-
-[[extra.steps]]
-code = "03"
-title = "Native iOS Apps"
-body = "Built Apple Music real-time lyrics, vocal training pitch visualization, and productivity tools with Swift, real-time audio analysis, and interactive visualization."
 +++
-
-- **AI Voice Platform** Independently built a desktop application for RVC model training, voice conversion, and Edge TTS (~8k LOC), integrating local inference and API services using Python, PyTorch, Redis, Express.js, and PyQt6.
-- **Commercial WeChat Mini Programs** Independently developed and launched applications for secondhand trading, gym booking, and study room management (30k+ cumulative LOC), handling domain modeling, front-end/back-end APIs, RBAC state management, and production maintenance.
-- **Native iOS Applications** Built Apple Music real-time lyrics, vocal training pitch visualization, and productivity tools using Swift, real-time audio analysis, and interactive visualization.
