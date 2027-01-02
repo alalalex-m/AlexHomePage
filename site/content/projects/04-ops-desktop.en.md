@@ -15,9 +15,22 @@ detail_url = "/en/projects/04-ops-desktop/"
 title_main = "R&D IT Operations Desktop Platform"
 title_note = " (0-to-1 Delivery)"
 category = "Platform Engineering / Unified Ops Workbench"
+intro = "Ops tooling is scattered across system consoles — one full inspection means bouncing between seven or eight screens. This workbench was built from 0 to 1 to bring KPI observability, change governance, and disaster recovery into one interface, then wire in an SRE Agent — troubleshooting shifts from hunting for data to reading conclusions."
 boundary = "A unified operations workbench built from 0 to 1, integrating operational KPI dashboards, high-risk change approval and auditing, cross-AC disaster recovery management, and an SRE Agent for alert context injection, AI-assisted troubleshooting, and closed-loop remediation."
 gov_title = "Workbench Capabilities"
 context_note = "Internal project · source not public; based on 0-to-1 architecture, full-stack development, and production delivery I led."
+
+[[extra.stats]]
+value = "0→1"
+label = "led the full path from architecture design to production delivery"
+
+[[extra.stats]]
+value = "3"
+label = "governance capabilities unified in one workbench (changes · DR · dashboards)"
+
+[[extra.stats]]
+value = "1"
+label = "SRE Agent closed loop — troubleshooting advice on every alert"
 
 [extra.diagram]
 agent = "Ops Desktop Platform"
@@ -34,6 +47,7 @@ trace = "0-to-1 architecture · full-stack development · production delivery"
 code = "01"
 title = "0-to-1 Architecture & Full-Stack Delivery"
 summary = "Led architecture, development, and production launch"
+detail = "Front end and back end are separated, with modules organized by governance domain. Built to production standards from the first line of code — tests, gradual rollout, and monitoring in place — so it shipped directly as production-ready, with no demo-to-production rework."
 action = "Lead 0-to-1 architecture design, full-stack development, and production delivery"
 output = "Unified operations workbench"
 
@@ -41,6 +55,7 @@ output = "Unified operations workbench"
 code = "02"
 title = "Ops Governance & SRE Agent"
 summary = "KPI dashboards, change approval, cross-AC DR, and Agent loop"
+detail = "High-risk changes pass a two-person defense line of approval plus audit; cross-AC DR provides one-click switchover with drill records. When an alert fires, the SRE Agent injects alert context automatically and proposes troubleshooting steps, and remediation actions flow back into the platform's audit trail."
 action = "Integrate KPI dashboards, high-risk change approval and auditing, cross-AC DR management, and SRE Agent"
 controls = ["High-risk change approval & audit", "Cross-AC disaster recovery"]
 outcome = "Alert context injection, AI-assisted troubleshooting, and closed-loop remediation"

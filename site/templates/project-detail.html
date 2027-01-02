@@ -15,6 +15,7 @@
         </div>
         <div class="case-category">{{ page.extra.category | default(value='') }}</div>
         <h1>{% if page.extra.title_main %}{{ page.extra.title_main }}{% if page.extra.title_note %}<span class="title-note">{{ page.extra.title_note }}</span>{% endif %}{% else %}{{ page.title }}{% endif %}</h1>
+        {% if page.extra.intro %}<p class="case-intro">{{ page.extra.intro }}</p>{% endif %}
         <p class="case-boundary">{{ page.extra.boundary | default(value=page.summary) }}</p>
         {% if page.extra.context_note %}
         <p class="case-note">{{ page.extra.context_note }}</p>
@@ -71,6 +72,19 @@
     </div>
   </section>
 
+  <!-- KEY METRICS: consolidated real numbers from delivery -->
+  {% if page.extra.stats %}
+  <section class="case-statband">
+    <div class="case-inner">
+      <div class="stat-strip reveal">
+        {% for s in page.extra.stats %}
+        <div class="stat"><span class="stat-val">{{ s.value }}</span><span class="stat-label">{{ s.label }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
   <!-- CAPABILITIES: the one chapter that carries detail -->
   <section class="case-chapter case-capabilities">
     <div class="case-inner">
@@ -85,6 +99,7 @@
             <span class="cap-toggle" aria-hidden="true"></span>
           </summary>
           <div class="cap-body">
+            {% if cap.detail %}<p class="cap-detail">{{ cap.detail }}</p>{% endif %}
             <dl class="cap-fields">
               {% if cap.action %}<div><dt>{{ trans(key="case_action") }}</dt><dd>{{ cap.action }}</dd></div>{% endif %}
               {% if cap.controls %}<div><dt>{{ trans(key="case_controls") }}</dt><dd class="cap-chips">{% for c in cap.controls %}<span>{{ c }}</span>{% endfor %}</dd></div>{% endif %}

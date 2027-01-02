@@ -13,8 +13,21 @@ private = true
 code = "PRJ-01"
 detail_url = "/en/projects/01-deepseek-harness/"
 category = "LLM Harness / Tool Calling · MCP"
+intro = "Every team building Agent applications faces the same three problems: how to connect tools, how to manage context, and how to evaluate quality. This department-level framework consolidates all three so teams stop reinventing the wheel — DeepSeek models plug in and work out of the box."
 boundary = "Upstream, it carries long-horizon Agent execution; downstream, a unified Tool Calling / MCP layer connects code repositories, CI/CD, monitoring/logging, and ticketing. Permission isolation, credential redaction, budget circuit breakers, and HITL approval for high-risk changes define the execution boundary."
 context_note = "Based on work I personally contributed to this department-level inner-source effort; internal source and internal metrics are not public."
+
+[[extra.stats]]
+value = "4"
+label = "system families unified: code repos, CI/CD, monitoring & logs, ticketing"
+
+[[extra.stats]]
+value = "4"
+label = "governance gates, enforced before every tool call"
+
+[[extra.stats]]
+value = "2"
+label = "delivery forms: CLI / SDK plus inner-source template docs"
 
 [extra.diagram]
 agent = "DeepSeek Harness"
@@ -31,6 +44,7 @@ trace = "Trajectory Tracing · latency / token monitoring · automated regressio
 code = "01"
 title = "Tool Calling & System Integration"
 summary = "Unified Tool Calling / MCP integration layer"
+detail = "All four tool families register through one protocol, so callers never see the underlying API differences. Call failures are triaged by type: retryable errors back off and retry automatically, while non-retryable errors are returned structurally for the model to reason about."
 action = "Encapsulates code repositories, CI/CD, monitoring/logging, and ticketing tools"
 controls = ["Input schema validation"]
 exception = "Structured error feedback and retry mechanisms"
@@ -39,6 +53,7 @@ exception = "Structured error feedback and retry mechanisms"
 code = "02"
 title = "Context & Safety Governance"
 summary = "Hierarchical compaction, trajectory persistence, retrieval injection"
+detail = "Long-horizon context is managed in layers: system instructions stay resident, key conclusions are summarized, and raw trajectories are persisted for replay. Governance policies intercept uniformly before tool execution, and each session ends with a complete trajectory snapshot."
 action = "Hierarchical context compaction and code/documentation retrieval injection"
 controls = ["Permission isolation", "Credential redaction", "Budget circuit breakers", "HITL approval for high-risk changes"]
 approval = "Human-in-the-loop approval for high-risk changes"
@@ -49,6 +64,7 @@ outcome = "Improves stability and safety in long-horizon task execution"
 code = "03"
 title = "Evaluation & Engineering Delivery"
 summary = "End-to-end Trajectory Tracing and automated regression evaluation"
+detail = "The evaluation suite covers three scenario classes — single tool calls, multi-step orchestration, and exception paths — and runs automatically on every framework change. Latency and token curves are compared per version to catch silent regressions during iteration."
 action = "Trajectory Tracing, latency/token monitoring, automated regression evaluation datasets"
 audit = "Trajectory Tracing, latency/token monitoring"
 output = "CLI / SDK tools and inner-source template documentation for teams to onboard and customize agents"
