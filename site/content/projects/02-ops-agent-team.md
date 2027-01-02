@@ -20,6 +20,20 @@ boundary = "对上承接运维 SOP 驱动的意图识别与工单合规审查，
 gov_title = "双重校验与治理"
 context_note = "内部项目 · 未公开源码；规模与提效数据来自实际项目交付口径。"
 
+mermaid = """
+flowchart TD
+  SOP(["SOP 运维知识库 · 唯一事实来源"]) --> ORCH["任务编排 · Agent 分工"]
+  ORCH --> A["巡检 Agent"]
+  ORCH --> B["处置 Agent"]
+  ORCH --> C["验证 Agent"]
+  A --> G{"治理门: 权限隔离 / 预算熔断 / HITL"}
+  B --> G
+  C --> G
+  G -->|"通过"| DONE(["结果回写 · 复盘归档"])
+  G -->|"拦截"| APPR["人工审批后继续"]
+  APPR --> DONE
+"""
+
 [[extra.stats]]
 value = "~80%"
 label = "重复性低效场景实现自动化覆盖"

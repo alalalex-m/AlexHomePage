@@ -17,6 +17,22 @@ intro = "Every team building Agent applications faces the same three problems: h
 boundary = "Upstream, it carries long-horizon Agent execution; downstream, a unified Tool Calling / MCP layer connects code repositories, CI/CD, monitoring/logging, and ticketing. Permission isolation, credential redaction, budget circuit breakers, and HITL approval for high-risk changes define the execution boundary."
 context_note = "Based on work I personally contributed to this department-level inner-source effort; internal source and internal metrics are not public."
 
+mermaid = """
+flowchart TD
+  IN(["Task input"]) --> PLAN["Decompose task & build plan"]
+  PLAN --> EXEC["Sandboxed execution & tool calls"]
+  EXEC --> CHECK{"Guardrails check"}
+  CHECK -->|"Hard checks pass"| NEXT["Proceed to next step"]
+  CHECK -->|"Soft warnings"| WARN["Flag risk & continue"]
+  CHECK -->|"Blocked"| HITL["Human-in-the-loop queue"]
+  HITL --> FIX["Revise the plan"]
+  FIX --> EXEC
+  WARN --> NEXT
+  NEXT --> BUDGET{"Budget & step headroom left?"}
+  BUDGET -->|"Yes"| EXEC
+  BUDGET -->|"Exhausted"| OUT(["Deliver artifacts with a full audit trail"])
+"""
+
 [[extra.stats]]
 value = "4"
 label = "system families unified: code repos, CI/CD, monitoring & logs, ticketing"

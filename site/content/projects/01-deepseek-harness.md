@@ -19,6 +19,22 @@ intro = "各部门做 Agent 应用时都要重复解决同样三件事：工具�
 boundary = "对上承接 Agent 长程任务执行，对下通过统一 Tool Calling / MCP 层接入代码仓、CI/CD、监控日志与工单；权限隔离、凭据脱敏、预算熔断与高危变更人工审批构成执行边界。"
 context_note = "本页内容来自本人实际参与的部门内源建设；内部源码与内部指标未公开。"
 
+mermaid = """
+flowchart TD
+  IN(["任务输入"]) --> PLAN["任务分解 · 生成执行计划"]
+  PLAN --> EXEC["沙箱执行 · 工具调用"]
+  EXEC --> CHECK{"Guardrails 校验"}
+  CHECK -->|"硬校验通过"| NEXT["进入下一步"]
+  CHECK -->|"软校验告警"| WARN["标注风险 · 继续执行"]
+  CHECK -->|"硬校验拦截"| HITL["人工介入队列"]
+  HITL --> FIX["修正执行计划"]
+  FIX --> EXEC
+  WARN --> NEXT
+  NEXT --> BUDGET{"预算与步数余量充足?"}
+  BUDGET -->|"是"| EXEC
+  BUDGET -->|"耗尽"| OUT(["产物交付 · 全程执行留痕"])
+"""
+
 [[extra.stats]]
 value = "4"
 label = "类系统统一接入（代码仓 · CI/CD · 监控日志 · 工单）"

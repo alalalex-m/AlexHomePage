@@ -20,6 +20,16 @@ boundary = "自 2020 年起独立交付 20+ 软件项目：RVC 语音平台、�
 gov_title = "工程实践"
 context_note = "个人独立开发项目；代码规模来自实际交付统计，公开仓库见 GitHub。"
 
+mermaid = """
+flowchart TD
+  ID(["产品想法"]) --> PROTO["两周内做出最小原型"]
+  PROTO --> SHIP["发布上架"]
+  SHIP --> DATA{"真实用户数据"}
+  DATA -->|"留存与收入达标"| ITER["持续迭代 · 加厚功能"]
+  DATA -->|"未达标准"| KILL(["果断下线 · 复盘沉淀"])
+  ITER --> DATA
+"""
+
 [[extra.stats]]
 value = "20+"
 label = "独立交付软件项目"

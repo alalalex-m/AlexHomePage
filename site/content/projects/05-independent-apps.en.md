@@ -20,6 +20,16 @@ boundary = "20+ software projects shipped independently since 2020: an RVC voice
 gov_title = "Engineering Practice"
 context_note = "Independently developed projects; LOC figures reflect actual delivery. Public repositories are linked on GitHub."
 
+mermaid = """
+flowchart TD
+  ID(["Product idea"]) --> PROTO["Ship an MVP within two weeks"]
+  PROTO --> SHIP["Release it"]
+  SHIP --> DATA{"Real user data"}
+  DATA -->|"Retention & revenue on target"| ITER["Keep iterating & thickening features"]
+  DATA -->|"Below the bar"| KILL(["Sunset decisively & keep the lessons"])
+  ITER --> DATA
+"""
+
 [[extra.stats]]
 value = "20+"
 label = "software projects delivered independently"

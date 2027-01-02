@@ -20,6 +20,17 @@ boundary = "A unified operations workbench built from 0 to 1, integrating operat
 gov_title = "Workbench Capabilities"
 context_note = "Internal project · source not public; based on 0-to-1 architecture, full-stack development, and production delivery I led."
 
+mermaid = """
+flowchart TD
+  SCAN["Local process / port / service scan"] --> RULE{"Rule engine · hard validation"}
+  RULE -->|"Whitelisted action"| EXEC["Auto execute"]
+  RULE -->|"Sensitive action"| HITL["Human approval panel"]
+  HITL -->|"Approved"| EXEC
+  HITL -->|"Rejected"| REJ(["Rejected & logged"])
+  EXEC --> AUDIT["Audit report & operation trail"]
+  AUDIT --> END(["Desktop state converged"])
+"""
+
 [[extra.stats]]
 value = "0→1"
 label = "led the full path from architecture design to production delivery"

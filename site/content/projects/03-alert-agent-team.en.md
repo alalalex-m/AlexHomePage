@@ -20,6 +20,20 @@ boundary = "Built for Huawei's Hedis monitoring and alerting platform, spanning 
 gov_title = "Reliability Governance"
 context_note = "Internal project · source not public; alert volume and SLA figures reflect actual delivery."
 
+mermaid = """
+flowchart TD
+  MET["Multi-source metrics"] --> WIN["Unified correlation window"]
+  EVT["Change events"] --> WIN
+  TOPO["Alert topology"] --> WIN
+  WIN --> COR{"Correlation inference"}
+  COR -->|"Noise / mergeable"| SUP["Merge & suppress"]
+  COR -->|"Root alert"| RC["Root cause analysis"]
+  RC --> ACT{"Human action needed?"}
+  ACT -->|"Yes"| PAGE(["Notify on-call with the reasoning attached"])
+  ACT -->|"No"| AUTO(["Auto-handled & logged"])
+  RC --> ADV["Architecture advice to service owners"]
+"""
+
 [[extra.stats]]
 value = "90%+"
 label = "weekly alerts cut from 8,000+ to under 800"

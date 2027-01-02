@@ -20,6 +20,20 @@ boundary = "面向华为 Hedis 监控告警平台，覆盖监控策略配置、�
 gov_title = "降噪与稳定性治理"
 context_note = "内部项目 · 未公开源码；告警量与 SLA 数据来自实际项目交付口径。"
 
+mermaid = """
+flowchart TD
+  MET["多源指标"] --> WIN["统一关联窗口"]
+  EVT["变更事件"] --> WIN
+  TOPO["告警拓扑"] --> WIN
+  WIN --> COR{"关联推理判定"}
+  COR -->|"噪声 / 可合并"| SUP["合并与抑制"]
+  COR -->|"根告警"| RC["根因定位"]
+  RC --> ACT{"需要人介入?"}
+  ACT -->|"是"| PAGE(["通知值班 · 附推理依据"])
+  ACT -->|"否"| AUTO(["自动处置 · 留痕"])
+  RC --> ADV["架构优化建议 → 服务 Owner"]
+"""
+
 [[extra.stats]]
 value = "90%+"
 label = "周均告警量由 8,000+ 降至 800 以下"

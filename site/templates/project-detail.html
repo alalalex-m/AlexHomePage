@@ -85,6 +85,18 @@
   </section>
   {% endif %}
 
+  <!-- EXECUTION FLOW: mermaid logic diagram -->
+  {% if page.extra.mermaid %}
+  <section class="case-chapter case-flow">
+    <div class="case-inner">
+      <div class="chapter-head reveal"><h2>{{ trans(key="case_flow") }}</h2></div>
+      <div class="flow-card reveal">
+        <pre class="mermaid">{{ page.extra.mermaid }}</pre>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
   <!-- CAPABILITIES: the one chapter that carries detail -->
   <section class="case-chapter case-capabilities">
     <div class="case-inner">
@@ -125,4 +137,33 @@
   </section>
 
 </main>
+{% if page.extra.mermaid %}
+<script src="/js/vendor/mermaid.min.js" defer></script>
+<script>
+window.addEventListener('load', function(){
+  if (!window.mermaid) return;
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: 'strict',
+    theme: 'base',
+    themeVariables: {
+      fontFamily: '-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Helvetica Neue",sans-serif',
+      fontSize: '14px',
+      primaryColor: '#f5f5f7',
+      primaryTextColor: '#1d1d1f',
+      primaryBorderColor: '#c7c7cd',
+      lineColor: '#0071e3',
+      secondaryColor: '#eaf3fe',
+      secondaryTextColor: '#1d1d1f',
+      tertiaryColor: '#fbfbfd',
+      clusterBkg: '#f5f5f7',
+      clusterBorder: '#d2d2d7',
+      edgeLabelBackground: '#fbfbfd'
+    },
+    flowchart: { curve: 'basis', padding: 14, nodeSpacing: 44, rankSpacing: 48 }
+  });
+  mermaid.run({ querySelector: '.mermaid' }).catch(function(e){ console.error('mermaid', e); });
+});
+</script>
+{% endif %}
 {% endblock content %}

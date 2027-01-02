@@ -20,6 +20,20 @@ boundary = "Upstream, it runs intent recognition and ticket compliance review al
 gov_title = "Dual Validation"
 context_note = "Internal project · source not public; scale and effort figures reflect actual delivery."
 
+mermaid = """
+flowchart TD
+  SOP(["SOP knowledge base · single source of truth"]) --> ORCH["Orchestrate tasks & split agents"]
+  ORCH --> A["Inspect agent"]
+  ORCH --> B["Remediate agent"]
+  ORCH --> C["Verify agent"]
+  A --> G{"Governance gate: permissions / budget fuse / HITL"}
+  B --> G
+  C --> G
+  G -->|"Pass"| DONE(["Write back results & archive the review"])
+  G -->|"Blocked"| APPR["Continue after human approval"]
+  APPR --> DONE
+"""
+
 [[extra.stats]]
 value = "~80%"
 label = "of repetitive, low-efficiency workflows automated"

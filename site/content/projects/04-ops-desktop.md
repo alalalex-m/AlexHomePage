@@ -20,6 +20,17 @@ boundary = "从 0 到 1 建设统一运维工作台，集成运维 KPI 看板、
 gov_title = "工作台关键能力"
 context_note = "内部项目 · 未公开源码；内容来自本人主导的 0 到 1 架构、开发与生产交付。"
 
+mermaid = """
+flowchart TD
+  SCAN["本地进程 / 端口 / 服务枚举"] --> RULE{"规则引擎 · 硬校验"}
+  RULE -->|"白名单动作"| EXEC["自动执行"]
+  RULE -->|"敏感动作"| HITL["人工审批面板"]
+  HITL -->|"批准"| EXEC
+  HITL -->|"拒绝"| REJ(["拒绝并记录"])
+  EXEC --> AUDIT["审计上报 · 操作留痕"]
+  AUDIT --> END(["桌面端状态收敛"])
+"""
+
 [[extra.stats]]
 value = "0→1"
 label = "从架构设计到生产交付全程主导"

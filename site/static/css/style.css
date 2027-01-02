@@ -230,6 +230,10 @@ footer .fnote{font-size:13px;color:var(--faint);font-family:var(--mono)}
 .case-intro{font-size:16px;line-height:1.75;color:var(--ink);margin:0 0 14px;max-width:520px}
 .case-boundary{font-size:15.5px;line-height:1.7;color:var(--muted);margin:0 0 18px;max-width:520px}
 .case-statband{border-bottom:1px solid var(--line);padding:40px 0;background:var(--card)}
+.case-flow .flow-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px 22px;overflow-x:auto}
+.case-flow .mermaid{display:flex;justify-content:center;margin:0;min-width:520px}
+.case-flow .mermaid svg{max-width:100%;height:auto}
+.case-flow .mermaid-flow-error{color:var(--muted);font-size:13px}
 .stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px}
 .stat{display:flex;flex-direction:column;gap:7px;padding-left:16px;border-left:1px solid var(--line)}
 .stat-val{font-family:var(--display);font-size:clamp(28px,3vw,40px);font-weight:650;letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
